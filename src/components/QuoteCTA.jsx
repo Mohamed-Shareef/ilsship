@@ -1,0 +1,86 @@
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import Reveal from './Reveal.jsx'
+import { MotionButton, hoverScale, tapScale, springTransition } from './Motion.jsx'
+
+function WorldDots() {
+  // Generic scattered dot-grid motif (not a literal map trace) to echo a globe graphic.
+  const dots = []
+  for (let row = 0; row < 22; row++) {
+    for (let col = 0; col < 34; col++) {
+      const seed = Math.sin(row * 12.9898 + col * 78.233) * 43758.5453
+      if (seed - Math.floor(seed) > 0.45) continue
+      dots.push([col * 8, row * 8])
+    }
+  }
+  return (
+    <svg viewBox="0 0 272 176" className="h-full w-full opacity-20">
+      {dots.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="1.6" fill="white" />
+      ))}
+    </svg>
+  )
+}
+
+export default function QuoteCTA({ heading, subtext, compact = false }) {
+  const [submitted, setSubmitted] = useState(false)
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    setSubmitted(true)
+  }
+
+  return (
+    <section className="relative overflow-hidden bg-brand-600 py-20 text-white">
+      <div className="pointer-events-none absolute left-0 top-1/2 h-[420px] w-[420px] -translate-y-1/2">
+        <WorldDots />
+      </div>
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-2">
+        <Reveal direction="right">
+          <h2 className="font-display text-3xl font-bold leading-snug sm:text-4xl">{heading}</h2>
+          <p className="mt-4 max-w-md text-brand-100">{subtext}</p>
+        </Reveal>
+
+        <Reveal direction="left">
+          <AnimatePresence mode="wait">
+            {submitted ? (
+              <motion.div
+                key="thanks"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={springTransition}
+                className="rounded-xl bg-white/10 p-8 text-center backdrop-blur"
+              >
+                <p className="text-lg font-semibold text-white">Thank you!</p>
+                <p className="mt-2 text-brand-100">We've received your request and will be in touch shortly.</p>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                onSubmit={handleSubmit}
+                className="space-y-4"
+              >
+                <input required placeholder="Name*" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+                <input required placeholder="Mobile*" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+                <input type="email" placeholder="Email" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+                <textarea rows={compact ? 3 : 4} placeholder="Message" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+                <MotionButton
+                  type="submit"
+                  whileHover={hoverScale}
+                  whileTap={tapScale}
+                  transition={springTransition}
+                  className="w-full rounded-md bg-white py-3 text-sm font-semibold text-brand-700"
+                >
+                  Send
+                </MotionButton>
+              </motion.form>
+            )}
+          </AnimatePresence>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
