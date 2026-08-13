@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
@@ -18,23 +19,22 @@ export default {
           950: '#2e0a08',
         },
         ink: {
-          50: '#f7f7f7',
-          100: '#e9e9e9',
-          200: '#d4d4d4',
-          400: '#8a8a8a',
-          600: '#4a4a4a',
-          800: '#2a2a2a',
-          900: '#1a1a1a',
-        },
-        accent: {
-          400: '#e2604e',
-          500: '#d9382b',
-          600: '#c22b20',
+          50: '#f5f7fa',
+          100: '#e7ebf1',
+          200: '#cbd3de',
+          400: '#7c8798',
+          600: '#48515f',
+          800: '#212b3a',
+          900: '#0f1b2e',
+          950: '#081121',
         },
       },
       fontFamily: {
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
         display: ['"Poppins"', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        glow: '0 8px 24px -8px rgb(194 43 32 / 0.45)',
       },
     },
   },

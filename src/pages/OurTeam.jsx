@@ -1,7 +1,10 @@
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import Reveal, { Stagger, StaggerItem } from '../components/Reveal.jsx'
 import HeroVideo from '../components/HeroVideo.jsx'
 import { MotionA, hoverScale, tapScale, springTransition } from '../components/Motion.jsx'
+import { useParallaxY, useHeroExit } from '../components/useParallax.js'
+import KineticText from '../components/KineticText.jsx'
 
 const HERO_VIDEO_SRC = '/videos/our-team-hero.mp4'
 
@@ -56,28 +59,30 @@ function ContactIcon({ type }) {
     mail: 'M2 5h20v14H2V5Zm2 2.2V17h16V7.2l-8 5.6-8-5.6ZM4.6 6l7.4 5.2L19.4 6H4.6Z',
   }
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className="text-brand-500">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className="text-brand-500 dark:text-brand-400">
       <path d={paths[type]} />
     </svg>
   )
 }
 
 export default function OurTeam() {
+  const heroRef = useRef(null)
+  const heroBgY = useParallaxY(heroRef, 40)
+  const heroExit = useHeroExit(heroRef)
+
   return (
     <div>
       {/* Hero */}
-      <section className="relative h-[420px] overflow-hidden bg-ink-900 text-white sm:h-[480px]">
-        <HeroVideo src={HERO_VIDEO_SRC} poster="/images/vessel-topdown.jpg" />
+      <section ref={heroRef} className="relative h-[420px] overflow-hidden bg-ink-900 text-white sm:h-[480px]">
+        <motion.div style={{ y: heroBgY }} className="absolute inset-0 scale-[1.15]">
+          <HeroVideo src={HERO_VIDEO_SRC} poster="/images/vessel-topdown.jpg" />
+        </motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-brand-900/70 via-brand-700/50 to-brand-600/70" />
-        <div className="relative mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-6 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="font-display text-4xl font-bold sm:text-5xl"
-          >
-            Our Team
-          </motion.h1>
+        <motion.div
+          style={{ opacity: heroExit.opacity, scale: heroExit.scale, y: heroExit.y }}
+          className="relative mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-6 text-center"
+        >
+          <KineticText as="h1" text="Our Team" className="font-display text-4xl font-bold sm:text-5xl" />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -99,18 +104,19 @@ export default function OurTeam() {
           >
             Know more
           </MotionA>
-        </div>
+        </motion.div>
       </section>
 
       {/* Intro + department pills */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
+      <section className="bg-white px-6 py-16 transition-colors duration-300 dark:bg-ink-950">
+        <div className="mx-auto max-w-7xl">
         <Reveal>
-          <p className="max-w-4xl text-ink-600">
+          <p className="max-w-4xl text-ink-600 dark:text-ink-200">
             ILS Shipping Services LLC FZ is managed by an experienced and dedicated team of
-            professionals with extensive knowledge across ship agency and port operations. Our
-            staff coordinate closely with clients before, during and after every vessel call,
-            delivering the safety, compliance and operational excellence at the core of our
-            mission.
+            professionals with extensive knowledge across ship agency and port operations in
+            Oman and the UAE. Our staff coordinate closely with clients before, during and
+            after every vessel call, delivering the safety, compliance and operational
+            excellence at the core of our mission.
           </p>
         </Reveal>
 
@@ -122,13 +128,14 @@ export default function OurTeam() {
                 whileHover={{ ...hoverScale, backgroundColor: 'rgb(194 43 32)', color: '#fff' }}
                 whileTap={tapScale}
                 transition={springTransition}
-                className="inline-block rounded-full bg-ink-50 px-6 py-2.5 text-sm font-medium text-brand-600"
+                className="inline-block rounded-full bg-ink-50 px-6 py-2.5 text-sm font-medium text-brand-600 dark:bg-ink-800 dark:text-brand-400"
               >
                 {d.label}
               </MotionA>
             </StaggerItem>
           ))}
         </Stagger>
+        </div>
       </section>
 
       {/* Department sections */}
@@ -136,13 +143,14 @@ export default function OurTeam() {
         <section
           key={d.id}
           id={d.id}
-          className={`mx-auto max-w-7xl scroll-mt-20 px-6 py-16 ${i % 2 === 1 ? 'bg-ink-50' : ''}`}
+          className={`scroll-mt-20 px-6 py-16 transition-colors duration-300 ${i % 2 === 1 ? 'bg-ink-50 dark:bg-ink-900' : 'bg-white dark:bg-ink-950'}`}
         >
+          <div className="mx-auto max-w-7xl">
           <Reveal className="mb-12 text-center">
-            <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-brand-600">
+            <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-brand-600 dark:text-brand-400">
               {d.heading}
             </h2>
-            <div className="mx-auto mt-3 h-px w-24 bg-ink-300" />
+            <div className="mx-auto mt-3 h-px w-24 bg-ink-300 dark:bg-ink-700" />
           </Reveal>
 
           <Stagger className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -156,17 +164,17 @@ export default function OurTeam() {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-brand-600">{m.name}</h3>
-                  <p className="text-ink-600">{m.role}</p>
+                  <h3 className="mt-4 font-display text-lg font-semibold text-brand-600 dark:text-brand-400">{m.name}</h3>
+                  <p className="text-ink-600 dark:text-ink-200">{m.role}</p>
                   <div className="mt-3 space-y-1.5">
                     {m.phones?.map((p) => (
-                      <div key={p} className="flex items-center gap-2 text-sm text-ink-600">
+                      <div key={p} className="flex items-center gap-2 text-sm text-ink-600 dark:text-ink-200">
                         <ContactIcon type="phone" />
                         {p}
                       </div>
                     ))}
                     {m.email && (
-                      <div className="flex items-center gap-2 text-sm text-ink-600">
+                      <div className="flex items-center gap-2 text-sm text-ink-600 dark:text-ink-200">
                         <ContactIcon type="mail" />
                         {m.email}
                       </div>
@@ -176,6 +184,7 @@ export default function OurTeam() {
               </StaggerItem>
             ))}
           </Stagger>
+          </div>
         </section>
       ))}
     </div>

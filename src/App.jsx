@@ -3,8 +3,10 @@ import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import OurTeam from './pages/OurTeam.jsx'
 import Careers from './pages/Careers.jsx'
-import ShipAgencyLogistics from './pages/services/ShipAgencyLogistics.jsx'
-import OperationalWorkflow from './pages/services/OperationalWorkflow.jsx'
+import ShipAgencyServices from './pages/services/ShipAgencyServices.jsx'
+import CargoLogistics from './pages/services/CargoLogistics.jsx'
+import MarineTechnicalServices from './pages/services/MarineTechnicalServices.jsx'
+import MarineSupportServices from './pages/services/MarineSupportServices.jsx'
 import SubServiceDetail from './pages/services/SubServiceDetail.jsx'
 import Contact from './pages/Contact.jsx'
 
@@ -15,8 +17,10 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/company/team" element={<OurTeam />} />
         <Route path="/company/careers" element={<Careers />} />
-        <Route path="/services/ship-agency-logistics" element={<ShipAgencyLogistics />} />
-        <Route path="/services/operational-workflow" element={<OperationalWorkflow />} />
+        <Route path="/services/ship-agency-services" element={<ShipAgencyServices />} />
+        <Route path="/services/cargo-logistics" element={<CargoLogistics />} />
+        <Route path="/services/marine-technical-services" element={<MarineTechnicalServices />} />
+        <Route path="/services/marine-support-services" element={<MarineSupportServices />} />
         <Route path="/services/:parentSlug/:slug" element={<SubServiceDetail />} />
         <Route path="/contact" element={<Contact />} />
       </Route>

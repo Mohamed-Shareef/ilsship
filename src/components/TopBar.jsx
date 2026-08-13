@@ -1,11 +1,11 @@
 const contacts = [
-  { label: 'UAE', value: '+971 58 260 5383' },
+  { label: 'UAE', value: '+971 54 546 0299' },
 ]
 
 const socials = [
   { label: 'YouTube', href: '#', icon: 'M23 7.5a4 4 0 0 0-2.8-2.8C18.4 4 12 4 12 4s-6.4 0-8.2.7A4 4 0 0 0 1 7.5 41 41 0 0 0 .5 12a41 41 0 0 0 .5 4.5 4 4 0 0 0 2.8 2.8C5.6 20 12 20 12 20s6.4 0 8.2-.7a4 4 0 0 0 2.8-2.8 41 41 0 0 0 .5-4.5 41 41 0 0 0-.5-4.5ZM9.7 15.3V8.7l6 3.3-6 3.3Z' },
   { label: 'LinkedIn', href: '#', icon: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.9-2 3.9-2 4.1 0 4.9 2.7 4.9 6.3V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9-1.8 0-2 1.4-2 2.8V21h-4V9Z' },
-  { label: 'Email', href: 'mailto:ilsshipping11@gmail.com', icon: 'M2 5h20v14H2V5Zm2 2.2V17h16V7.2l-8 5.6-8-5.6ZM4.6 6l7.4 5.2L19.4 6H4.6Z' },
+  { label: 'Email', href: 'mailto:info@ilsuae.com', icon: 'M2 5h20v14H2V5Zm2 2.2V17h16V7.2l-8 5.6-8-5.6ZM4.6 6l7.4 5.2L19.4 6H4.6Z' },
 ]
 
 export default function TopBar() {

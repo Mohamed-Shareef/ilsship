@@ -2,6 +2,7 @@ import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Reveal, { Stagger, StaggerItem } from '../../components/Reveal.jsx'
 import QuoteCTA from '../../components/QuoteCTA.jsx'
+import KineticText from '../../components/KineticText.jsx'
 import { MotionA, MotionLink, hoverScale, tapScale, springTransition } from '../../components/Motion.jsx'
 import { getSubService, getSiblingServices } from '../../data/subServices.js'
 
@@ -15,7 +16,7 @@ export default function SubServiceDetail() {
 
   return (
     <div>
-      <section className="border-b border-ink-100 bg-ink-50 pb-14 pt-32">
+      <section className="border-b border-ink-100 bg-ink-50 pb-14 pt-32 transition-colors duration-300 dark:border-ink-800 dark:bg-ink-900">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <motion.nav
             initial={{ opacity: 0, y: 10 }}
@@ -41,19 +42,17 @@ export default function SubServiceDetail() {
             </svg>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-display text-3xl font-bold text-ink-900 sm:text-4xl"
-          >
-            {service.title}
-          </motion.h1>
+          <KineticText
+            as="h1"
+            text={service.title}
+            delay={0.1}
+            className="font-display text-3xl font-bold text-ink-900 dark:text-white sm:text-4xl"
+          />
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="mx-auto mt-4 max-w-2xl text-ink-600"
+            className="mx-auto mt-4 max-w-2xl text-ink-600 dark:text-ink-300"
           >
             {service.summary}
           </motion.p>
@@ -71,13 +70,13 @@ export default function SubServiceDetail() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-20">
-        <Reveal>
-          <h2 className="font-display text-xl font-bold text-ink-900">What this covers</h2>
+      <section className="bg-white px-6 py-20 transition-colors duration-300 dark:bg-ink-950">
+        <Reveal className="mx-auto max-w-4xl">
+          <h2 className="font-display text-xl font-bold text-ink-900 dark:text-white">What this covers</h2>
           <ul className="mt-6 space-y-4">
             {service.points.map((pt) => (
-              <li key={pt} className="flex items-start gap-3 text-ink-700">
-                <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-600">✓</span>
+              <li key={pt} className="flex items-start gap-3 text-ink-700 dark:text-ink-200">
+                <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400">✓</span>
                 {pt}
               </li>
             ))}
@@ -93,11 +92,11 @@ export default function SubServiceDetail() {
         />
       </div>
 
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="bg-white px-6 py-20 transition-colors duration-300 dark:bg-ink-950">
         <h3 className="mb-8 text-center text-sm font-semibold uppercase tracking-widest text-ink-400">
           More in {service.parentLabel}
         </h3>
-        <Stagger className="flex flex-wrap justify-center gap-4">
+        <Stagger className="mx-auto flex max-w-7xl flex-wrap justify-center gap-4">
           {siblings.map((s) => (
             <StaggerItem key={s.slug}>
               <MotionLink
@@ -105,7 +104,7 @@ export default function SubServiceDetail() {
                 whileHover={hoverScale}
                 whileTap={tapScale}
                 transition={springTransition}
-                className="inline-block rounded-full border border-ink-200 px-5 py-2 text-sm font-medium text-ink-700 hover:border-brand-400 hover:text-brand-600"
+                className="inline-block rounded-full border border-ink-200 px-5 py-2 text-sm font-medium text-ink-700 hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:text-ink-200 dark:hover:border-brand-500 dark:hover:text-brand-400"
               >
                 {s.title}
               </MotionLink>
