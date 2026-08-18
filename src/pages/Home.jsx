@@ -7,6 +7,9 @@ import Counter from '../components/Counter.jsx'
 import { MotionLink, MotionButton, hoverScale, tapScale, springTransition } from '../components/Motion.jsx'
 import { useParallaxY, useHeroExit, useScrollFill } from '../components/useParallax.js'
 import KineticText from '../components/KineticText.jsx'
+import PinnedReveal from '../components/PinnedReveal.jsx'
+import PinnedPillars from '../components/PinnedPillars.jsx'
+import PinnedServices from '../components/PinnedServices.jsx'
 import images from "../assets/ilsship.mp4"
 import pic from "../assets/image1.jpg"
 
@@ -270,43 +273,22 @@ export default function Home() {
         </Stagger>
       </section>
 
-      {/* Mission / Vision / Commitment */}
-      <section className="bg-white px-6 py-24 transition-colors duration-300 dark:bg-ink-950">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 md:grid-cols-4">
-          <Reveal>
-            <h2 className="font-display text-2xl font-bold leading-snug text-ink-900 dark:text-white sm:text-3xl">
-              Know More About Our Mission, Vision & Values
-            </h2>
-            <MotionLink
-              to="/company/team"
-              whileHover={hoverScale}
-              whileTap={tapScale}
-              transition={springTransition}
-              className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white"
-            >
-              Read More
-            </MotionLink>
-          </Reveal>
-
-          <Stagger className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:col-span-3">
-            {pillars.map((p) => (
-              <StaggerItem key={p.title}>
-                <motion.div
-                  whileHover={{ rotate: 8, scale: 1.08 }}
-                  transition={springTransition}
-                  className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-600 text-white"
-                >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d={p.icon} />
-                  </svg>
-                </motion.div>
-                <h3 className="font-display font-semibold text-brand-600 dark:text-brand-400">{p.title}</h3>
-                <p className="mt-2 text-sm text-ink-600 dark:text-ink-200">{p.desc}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
+      {/* Mission / Vision / Commitment — pinned scroll-scrubbed reveal */}
+      <PinnedPillars
+        heading="Know More About Our Mission, Vision & Values"
+        pillars={pillars}
+        cta={
+          <MotionLink
+            to="/company/team"
+            whileHover={hoverScale}
+            whileTap={tapScale}
+            transition={springTransition}
+            className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white"
+          >
+            Read More
+          </MotionLink>
+        }
+      />
 
       {/* About */}
       <section className="bg-ink-50 py-24 transition-colors duration-300 dark:bg-ink-900">
@@ -349,54 +331,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Our Services */}
-      <section className="relative overflow-hidden bg-white px-6 py-24 transition-colors duration-300 dark:bg-ink-950">
-        <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl dark:bg-brand-900/20" />
-        <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-ink-200/40 blur-3xl dark:bg-ink-800/30" />
-        <div className="relative mx-auto max-w-7xl">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">Our Services</p>
-          <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
-            Comprehensive Maritime Solutions
-          </h2>
-        </Reveal>
-
-        <Stagger className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {serviceCategories.map((c) => (
-            <StaggerItem key={c.title}>
-              <motion.div
-                whileHover={{ y: -6, boxShadow: '0 20px 40px -20px rgb(15 27 46 / 0.25)' }}
-                transition={springTransition}
-                className="flex h-full flex-col rounded-2xl border border-white/60 bg-white/70 p-6 shadow-[0_8px_30px_-12px_rgba(15,27,46,0.15)] backdrop-blur-md hover:border-brand-300 hover:bg-white/90 dark:border-white/10 dark:bg-ink-900/60 dark:hover:border-brand-500 dark:hover:bg-ink-900/80"
-              >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d={c.icon} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-                <h3 className="font-display font-semibold text-ink-900 dark:text-white">{c.title}</h3>
-                <ul className="mt-3 flex-1 space-y-1.5 text-sm text-ink-600 dark:text-ink-200">
-                  {c.items.map((it) => (
-                    <li key={it} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-brand-500" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-                <MotionLink
-                  to={c.to}
-                  whileHover={{ x: 4 }}
-                  transition={springTransition}
-                  className="mt-5 inline-block text-sm font-semibold text-brand-600 dark:text-brand-400"
-                >
-                  Explore Service →
-                </MotionLink>
-              </motion.div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-        </div>
-      </section>
+      {/* Our Services — pinned scroll-scrubbed reveal */}
+      <PinnedServices
+        eyebrow="Our Services"
+        heading="Comprehensive Maritime Solutions"
+        categories={serviceCategories}
+      />
 
       {/* Who We Serve */}
       <section className="bg-ink-50 py-20 transition-colors duration-300 dark:bg-ink-900">
@@ -492,33 +432,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Choose ILS */}
-      <section className="relative overflow-hidden bg-white px-6 py-24 transition-colors duration-300 dark:bg-ink-950">
-        <div className="pointer-events-none absolute -right-40 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-brand-200/40 blur-3xl dark:bg-brand-900/20" />
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 md:grid-cols-2">
-          <Reveal direction="right">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">Why Clients Choose Us</p>
-            <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">Why Choose ILS</h2>
-            <Stagger className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {whyChooseUs.map((w) => (
-                <StaggerItem key={w} direction="right" className="flex items-start gap-3 text-sm text-ink-700 dark:text-ink-200">
-                  <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400">✓</span>
-                  {w}
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </Reveal>
-          <Reveal direction="left" className="flex items-center">
-            <blockquote className="rounded-2xl border border-white/60 bg-white/70 p-8 shadow-[0_8px_30px_-12px_rgba(15,27,46,0.15)] backdrop-blur-md dark:border-white/10 dark:bg-ink-900/60">
-              <span className="font-display text-5xl leading-none text-brand-600/30 dark:text-brand-400/30">&ldquo;</span>
-              <p className="mt-2 text-lg italic text-ink-700 dark:text-ink-200">
-                Whether coordinating a single port call or a full multi-port itinerary, ILS
-                delivers the same standard of care our clients have relied on since 2018.
-              </p>
-            </blockquote>
-          </Reveal>
-        </div>
-      </section>
+      {/* Why Choose ILS — pinned scroll-scrubbed reveal */}
+      <PinnedReveal
+        eyebrow="Why Clients Choose Us"
+        heading="Why Choose ILS"
+        items={whyChooseUs}
+        quote="Whether coordinating a single port call or a full multi-port itinerary, ILS delivers the same standard of care our clients have relied on since 2018."
+      />
 
       {/* Global Network & Certifications */}
       <section className="relative overflow-hidden bg-ink-50 py-20 transition-colors duration-300 dark:bg-ink-900">
