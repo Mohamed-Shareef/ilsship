@@ -12,11 +12,6 @@ const servicesLinks = [
   { to: '/services/marine-support-services', label: 'Marine Support Services' },
 ]
 
-const companyLinks = [
-  { to: '/company/team', label: 'Our Team' },
-  { to: '/company/careers', label: 'Careers' },
-]
-
 function Dropdown({ label, links }) {
   const [open, setOpen] = useState(false)
   return (
@@ -87,8 +82,10 @@ export default function Navbar() {
           <NavLink to="/" className={navLinkClass}>
             Home
           </NavLink>
-          <Dropdown label="Company" links={companyLinks} />
-          <Dropdown label="Our Services" links={servicesLinks} />
+          <Dropdown label="Services" links={servicesLinks} />
+          <NavLink to="/about" className={navLinkClass}>
+            About Us
+          </NavLink>
           <NavLink to="/contact" className={navLinkClass}>
             Contact Us
           </NavLink>
@@ -133,18 +130,15 @@ export default function Navbar() {
               <Link to="/" onClick={() => setMobileOpen(false)} className="py-2 text-ink-900 dark:text-white">
                 Home
               </Link>
-              <span className="mt-2 text-xs font-semibold uppercase text-ink-400 dark:text-ink-400">Company</span>
-              {companyLinks.map((l) => (
-                <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="py-2 pl-2 text-ink-800 dark:text-ink-100">
-                  {l.label}
-                </Link>
-              ))}
-              <span className="mt-2 text-xs font-semibold uppercase text-ink-400 dark:text-ink-400">Our Services</span>
+              <span className="mt-2 text-xs font-semibold uppercase text-ink-400 dark:text-ink-400">Services</span>
               {servicesLinks.map((l) => (
                 <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="py-2 pl-2 text-ink-800 dark:text-ink-100">
                   {l.label}
                 </Link>
               ))}
+              <Link to="/about" onClick={() => setMobileOpen(false)} className="py-2 text-ink-900 dark:text-white">
+                About Us
+              </Link>
               <Link to="/contact" onClick={() => setMobileOpen(false)} className="py-2 text-ink-900 dark:text-white">
                 Contact Us
               </Link>

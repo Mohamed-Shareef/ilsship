@@ -7,11 +7,11 @@ import Counter from '../components/Counter.jsx'
 import { MotionLink, MotionButton, hoverScale, tapScale, springTransition } from '../components/Motion.jsx'
 import { useParallaxY, useHeroExit, useScrollFill } from '../components/useParallax.js'
 import KineticText from '../components/KineticText.jsx'
-import PinnedReveal from '../components/PinnedReveal.jsx'
-import PinnedPillars from '../components/PinnedPillars.jsx'
 import PinnedServices from '../components/PinnedServices.jsx'
 import images from "../assets/ilsship.mp4"
 import pic from "../assets/image1.jpg"
+import pic1 from "../assets/vessels.jpg"
+import pic2 from "../assets/vessel1.jpg"
 
 // Drop a port loading/unloading clip at public/videos/hero-port.mp4 — it will
 // autoplay as the hero background. Until then this falls back to the gradient below.
@@ -194,7 +194,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-400"
+            className="text-xs font-semibold uppercase tracking-[0.25em] text-"
           >
             From Oman to the UAE
           </motion.p>
@@ -222,7 +222,7 @@ export default function Home() {
           <ul className="mt-5 space-y-2 text-sm sm:text-base">
             {heroServices.map((s) => (
               <li key={s.to}>
-                <MotionLink to={s.to} whileHover={{ x: 6, color: '#e2604e' }} transition={springTransition} className="inline-block hover:underline">
+                <MotionLink to={s.to} whileHover={{ x: 6, color: '#357fcb' }} transition={springTransition} className="inline-block hover:underline">
                   · {s.label}
                 </MotionLink>
               </li>
@@ -249,7 +249,7 @@ export default function Home() {
               From Oman to the UAE — Expanding Maritime Excellence
             </h3>
             <MotionLink
-              to="/company/team"
+              to="/about"
               whileHover={hoverScale}
               whileTap={tapScale}
               transition={springTransition}
@@ -273,22 +273,51 @@ export default function Home() {
         </Stagger>
       </section>
 
-      {/* Mission / Vision / Commitment — pinned scroll-scrubbed reveal */}
-      <PinnedPillars
-        heading="Know More About Our Mission, Vision & Values"
-        pillars={pillars}
-        cta={
-          <MotionLink
-            to="/company/team"
-            whileHover={hoverScale}
-            whileTap={tapScale}
-            transition={springTransition}
-            className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white"
-          >
-            Read More
-          </MotionLink>
-        }
-      />
+      {/* Mission / Vision / Commitment */}
+      <section className="bg-white px-6 py-24 transition-colors duration-300 dark:bg-ink-950">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 md:grid-cols-4">
+          <Reveal>
+            <h2 className="font-display text-2xl font-bold leading-snug text-ink-900 dark:text-white sm:text-3xl">
+              Know More About Our Mission, Vision & Values
+            </h2>
+            <MotionLink
+              to="/about"
+              whileHover={hoverScale}
+              whileTap={tapScale}
+              transition={springTransition}
+              className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white"
+            >
+              Read More
+            </MotionLink>
+          </Reveal>
+
+          <Stagger className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:col-span-3">
+            {pillars.map((p) => (
+              <StaggerItem key={p.title}>
+                <motion.div
+                  whileHover={{ rotate: 8, scale: 1.08 }}
+                  transition={springTransition}
+                  className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-600 text-white"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d={p.icon} />
+                  </svg>
+                </motion.div>
+                <h3 className="font-display font-semibold text-brand-600 dark:text-brand-400">{p.title}</h3>
+                <p className="mt-2 text-sm text-ink-600 dark:text-ink-300">{p.desc}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+
+          <Reveal className="md:col-span-4">
+            <img
+              src={pic1}
+              alt="Aerial view of cargo ship at harbor"
+              className="mt-4 aspect-[21/9] w-full rounded-xl object-cover shadow-lg"
+            />
+          </Reveal>
+        </div>
+      </section>
 
       {/* About */}
       <section className="bg-ink-50 py-24 transition-colors duration-300 dark:bg-ink-900">
@@ -319,7 +348,7 @@ export default function Home() {
               world's most dynamic maritime hubs.
             </p>
             <MotionLink
-              to="/company/team"
+              to="/about"
               whileHover={hoverScale}
               whileTap={tapScale}
               transition={springTransition}
@@ -356,7 +385,7 @@ export default function Home() {
             {vesselTypes.map((v) => (
               <StaggerItem key={v}>
                 <motion.span
-                  whileHover={{ scale: 1.08, backgroundColor: 'rgb(194 43 32)', color: '#fff' }}
+                  whileHover={{ scale: 1.08, backgroundColor: 'rgb(9 67 133)', color: '#fff' }}
                   transition={springTransition}
                   className="inline-block cursor-default rounded-full border border-ink-200 bg-white px-5 py-2.5 text-sm font-medium text-ink-700 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-200"
                 >
@@ -396,7 +425,15 @@ export default function Home() {
             </StaggerItem>
           ))}
         </Stagger>
+          <Reveal className="md:col-span-4">
+            <img
+              src={pic2}
+              alt="Aerial view of cargo ship at harbor"
+              className="mt-4 aspect-[21/9] w-full rounded-xl object-cover shadow-lg"
+            />
+          </Reveal>
       </section>
+      
 
       {/* Quality & Compliance */}
       <section className="bg-ink-900 py-20 text-white">
@@ -432,13 +469,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Why Choose ILS — pinned scroll-scrubbed reveal */}
-      <PinnedReveal
-        eyebrow="Why Clients Choose Us"
-        heading="Why Choose ILS"
-        items={whyChooseUs}
-        quote="Whether coordinating a single port call or a full multi-port itinerary, ILS delivers the same standard of care our clients have relied on since 2018."
-      />
+      {/* Why Choose ILS */}
+      <section className="relative overflow-hidden bg-white px-6 py-24 transition-colors duration-300 dark:bg-ink-950">
+        <div className="pointer-events-none absolute -right-40 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-brand-200/40 blur-3xl dark:bg-brand-900/20" />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 md:grid-cols-2">
+          <Reveal direction="right">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">Why Clients Choose Us</p>
+            <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">Why Choose ILS</h2>
+            <Stagger className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {whyChooseUs.map((w) => (
+                <StaggerItem key={w} direction="right" className="flex items-start gap-3 text-sm text-ink-700 dark:text-ink-200">
+                  <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400">✓</span>
+                  {w}
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </Reveal>
+          <Reveal direction="left" className="flex items-center">
+            <blockquote className="rounded-2xl border border-white/60 bg-white/70 p-8 shadow-[0_8px_30px_-12px_rgba(15,27,46,0.15)] backdrop-blur-md dark:border-white/10 dark:bg-ink-900/60">
+              <span className="font-display text-5xl leading-none text-brand-600/30 dark:text-brand-400/30">&ldquo;</span>
+              <p className="mt-2 text-lg italic text-ink-700 dark:text-ink-200">
+                Whether coordinating a single port call or a full multi-port itinerary, ILS
+                delivers the same standard of care our clients have relied on since 2018.
+              </p>
+            </blockquote>
+          </Reveal>
+        </div>
+      </section>
 
       {/* Global Network & Certifications */}
       <section className="relative overflow-hidden bg-ink-50 py-20 transition-colors duration-300 dark:bg-ink-900">
@@ -459,7 +516,7 @@ export default function Home() {
             {globalNetwork.map((c) => (
               <StaggerItem key={c}>
                 <motion.span
-                  whileHover={{ scale: 1.08, backgroundColor: 'rgb(194 43 32)', color: '#fff' }}
+                  whileHover={{ scale: 1.08, backgroundColor: 'rgb(9 67 133)', color: '#fff' }}
                   transition={springTransition}
                   className={`inline-block cursor-default rounded-full px-5 py-2.5 text-sm font-medium ${
                     c === 'United Arab Emirates'
@@ -506,32 +563,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Clients & Partners */}
-      <section className="bg-white px-6 py-20 transition-colors duration-300 dark:bg-ink-950">
-        <div className="mx-auto max-w-7xl">
-        <Reveal className="text-center">
-          <h3 className="font-display text-xl font-bold text-brand-600 dark:text-brand-400">Our Clients</h3>
-        </Reveal>
-        <Stagger className="mt-8 flex flex-wrap items-center justify-center gap-6">
-          {clients.map((c) => (
-            <StaggerItem key={c}>
-              <LogoPlaceholder name={c} />
-            </StaggerItem>
-          ))}
-        </Stagger>
-
-        <Reveal className="mt-16 text-center">
-          <h3 className="font-display text-xl font-bold text-brand-600 dark:text-brand-400">Our Partners</h3>
-        </Reveal>
-        <Stagger className="mt-8 flex flex-wrap items-center justify-center gap-6">
-          {partners.map((p) => (
-            <StaggerItem key={p}>
-              <LogoPlaceholder name={p} />
-            </StaggerItem>
-          ))}
-        </Stagger>
-        </div>
-      </section>
 
       {/* Get Quote CTA */}
       <section className="relative overflow-hidden bg-brand-600 py-20 text-white">

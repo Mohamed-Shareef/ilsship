@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import Reveal, { Stagger, StaggerItem } from './Reveal.jsx'
 import Logo from './Logo.jsx'
 
-const linkHover = { x: 4, color: 'rgb(194 43 32)' }
+const linkHover = { x: 4, color: 'rgb(9 67 133)' }
 const linkTransition = { type: 'spring', stiffness: 400, damping: 20 }
 
 function FooterLink({ to, children, className = '' }) {
@@ -33,8 +33,7 @@ export default function Footer() {
           <h4 className="mb-4 text-sm font-semibold uppercase tracking-wide text-ink-900 dark:text-white">Quick Links</h4>
           <ul className="space-y-2 text-sm text-ink-500 dark:text-ink-400">
             <li><FooterLink to="/">Home</FooterLink></li>
-            <li><FooterLink to="/company/team">Our Team</FooterLink></li>
-            <li><FooterLink to="/company/careers">Careers</FooterLink></li>
+            <li><FooterLink to="/about">About Us</FooterLink></li>
             <li><FooterLink to="/services/ship-agency-services">Ship Agency Services</FooterLink></li>
             <li><FooterLink to="/services/cargo-logistics">Cargo Logistics</FooterLink></li>
             <li><FooterLink to="/services/marine-technical-services">Marine Technical Services</FooterLink></li>
@@ -64,7 +63,7 @@ export default function Footer() {
         </StaggerItem>
       </Stagger>
 
-      <div className="bg-brand-600 py-4 text-center text-xs text-white">
+      <div className="bg-navy py-4 text-center text-xs text-white">
         © {new Date().getFullYear()} ILS Shipping Services LLC FZ. All rights reserved.
       </div>
     </footer>

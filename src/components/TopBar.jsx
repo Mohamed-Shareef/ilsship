@@ -10,7 +10,7 @@ const socials = [
 
 export default function TopBar() {
   return (
-    <div className="bg-brand-600 py-2 text-white">
+    <div className="bg-navy py-2 text-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 text-xs sm:text-sm">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           {contacts.map((c, i) => (
@@ -28,7 +28,7 @@ export default function TopBar() {
               key={s.label}
               href={s.href}
               aria-label={s.label}
-              className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-brand-600 transition-transform hover:scale-110"
+              className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-navy transition-transform hover:scale-110"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                 <path d={s.icon} />
