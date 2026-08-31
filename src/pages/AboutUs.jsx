@@ -1,6 +1,7 @@
 import Reveal from '../components/Reveal.jsx'
 import PageHero from '../components/PageHero.jsx'
 import { MotionLink, hoverScale, tapScale, springTransition } from '../components/Motion.jsx'
+import vessel from '../assets/vessel2.jpg'
 
 export default function AboutUs() {
   return (
@@ -15,7 +16,7 @@ export default function AboutUs() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 md:grid-cols-2">
           <Reveal direction="right">
             <img
-              src="/images/port-night.jpg"
+              src={vessel}
               alt="Container terminal at night"
               className="aspect-[4/3] w-full rounded-xl object-cover shadow-lg"
             />
