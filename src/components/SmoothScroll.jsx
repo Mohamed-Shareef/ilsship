@@ -18,14 +18,14 @@ export default function SmoothScroll() {
     lenis.on('scroll', ScrollTrigger.update)
 
     // Pinned sections resize the document after mount (and again on route
-    // change) — without this, Lenis keeps its stale scroll limit and clamps
+    // change), without this, Lenis keeps its stale scroll limit and clamps
     // scrolling short of the real page bottom.
     function onRefresh() {
       lenis.resize()
     }
     ScrollTrigger.addEventListener('refresh', onRefresh)
     // Deferred: pinned sections mounted elsewhere in the tree register their
-    // own ScrollTriggers in effects that run after this one — refreshing
+    // own ScrollTriggers in effects that run after this one, refreshing
     // immediately would measure spacers before pin duration is factored in.
     const initialRefreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150)
 

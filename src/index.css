@@ -3,13 +3,16 @@
 @tailwind utilities;
 
 html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
 body {
-  @apply bg-white text-ink-900 font-sans antialiased transition-colors duration-300 dark:bg-ink-950 dark:text-ink-50;
-  overflow-x: hidden;
+  @apply bg-white text-base text-ink-900 font-sans antialiased transition-colors duration-300 dark:bg-ink-950 dark:text-ink-50;
+  overflow-x: clip; /* hidden would make body a scroll container and break position: sticky */
 }
 
 ::selection {
@@ -31,4 +34,57 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Fixed type scale: one size per breakpoint, no scaling in between. */
+:root {
+    --fs-xs: 14px;
+    --fs-sm: 16px;
+    --fs-base: 18px;
+    --fs-lg: 19px;
+    --fs-xl: 21px;
+    --fs-2xl: 24px;
+    --fs-3xl: 28px;
+    --fs-4xl: 32px;
+    --fs-5xl: 38px;
+    --fs-6xl: 44px;
+}
+@media (min-width: 640px) {
+  :root {
+    --fs-xs: 15px;
+    --fs-sm: 17px;
+    --fs-base: 19px;
+    --fs-lg: 20px;
+    --fs-xl: 22px;
+    --fs-2xl: 26px;
+    --fs-3xl: 32px;
+    --fs-4xl: 38px;
+    --fs-5xl: 46px;
+    --fs-6xl: 56px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --fs-xs: 16px;
+    --fs-sm: 18px;
+    --fs-base: 20px;
+    --fs-lg: 22px;
+    --fs-xl: 24px;
+    --fs-2xl: 28px;
+    --fs-3xl: 36px;
+    --fs-4xl: 44px;
+    --fs-5xl: 56px;
+    --fs-6xl: 68px;
+  }
+}
+
+/* Cargo carousel: slow zoom, autoplay timer bar and caption rise. */
+.cargo-zoom { animation: cargo-zoom 4.5s linear both; }
+.cargo-timer { animation: cargo-timer 4s linear both; }
+.cargo-rise { animation: cargo-rise 0.6s ease-out both; }
+@keyframes cargo-zoom { to { transform: scale(1.14); } }
+@keyframes cargo-timer { from { width: 0; } to { width: 100%; } }
+@keyframes cargo-rise { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) {
+  .cargo-rise { animation: none; }
 }

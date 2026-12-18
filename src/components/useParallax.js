@@ -10,7 +10,7 @@ export function useParallaxY(ref, distance = 40) {
   return reduceMotion ? 0 : y
 }
 
-// Foreground hero content fades and eases out as the section scrolls past —
+// Foreground hero content fades and eases out as the section scrolls past,
 // a subtle "camera pushes through" exit instead of an abrupt cut.
 export function useHeroExit(ref) {
   const reduceMotion = useReducedMotion()

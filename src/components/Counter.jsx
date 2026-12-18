@@ -14,7 +14,7 @@ export default function Counter({ to, suffix = '', duration = 1.6 }) {
   useEffect(
     () =>
       spring.on('change', (v) => {
-        if (ref.current) ref.current.textContent = Math.round(v).toLocaleString() + suffix
+        if (ref.current) ref.current.textContent = String(Math.round(v)) + suffix
       }),
     [spring, suffix]
   )

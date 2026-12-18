@@ -12,7 +12,7 @@ export default function MarineSupportServices() {
       subtitle="Onboard & Port-Side Support"
       heroVideo="/videos/operational-workflow-hero.mp4"
       parentSlug="marine-support-services"
-      intro="Keeping vessels supplied, maintained and compliant, coordinating everything a ship needs between arrival and departure — bunkers, provisions, spares and crew welfare."
+      intro="Keeping vessels supplied, maintained and compliant, coordinating everything a ship needs between arrival and departure: bunkers, provisions, spares and crew welfare."
       items={items}
       otherServices={[
         { to: '/services/ship-agency-services', label: 'Ship Agency Services' },

@@ -10,7 +10,7 @@ export default function ThemeToggle({ className = '' }) {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-ink-200 text-ink-700 transition-colors hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:text-ink-200 dark:hover:border-brand-400 dark:hover:text-brand-400 ${className}`}
+      className={`relative flex h-9 w-9 items-center justify-center rounded-full border border-ink-200 text-ink-700 transition-colors hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:text-ink-50 dark:hover:border-brand-400 dark:hover:text-brand-400 ${className}`}
     >
       <motion.svg
         key={isDark ? 'moon' : 'sun'}

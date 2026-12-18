@@ -22,7 +22,7 @@ export default function SubServiceDetail() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-6 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-400"
+            className="mb-6 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-600 dark:text-ink-50"
           >
             <Link to={`/services/${parentSlug}`} className="hover:text-brand-600">
               {service.parentLabel}
@@ -52,7 +52,7 @@ export default function SubServiceDetail() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="mx-auto mt-4 max-w-2xl text-ink-600 dark:text-ink-300"
+            className="mx-auto mt-4 max-w-2xl text-ink-600 dark:text-ink-50"
           >
             {service.summary}
           </motion.p>
@@ -75,7 +75,7 @@ export default function SubServiceDetail() {
           <h2 className="font-display text-xl font-bold text-ink-900 dark:text-white">What this covers</h2>
           <ul className="mt-6 space-y-4">
             {service.points.map((pt) => (
-              <li key={pt} className="flex items-start gap-3 text-ink-700 dark:text-ink-200">
+              <li key={pt} className="flex items-start gap-3 text-ink-700 dark:text-ink-50">
                 <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400">✓</span>
                 {pt}
               </li>
@@ -93,7 +93,7 @@ export default function SubServiceDetail() {
       </div>
 
       <section className="bg-white px-6 py-20 transition-colors duration-300 dark:bg-ink-950">
-        <h3 className="mb-8 text-center text-sm font-semibold uppercase tracking-widest text-ink-400">
+        <h3 className="mb-8 text-center text-sm font-semibold uppercase tracking-wider text-ink-600 dark:text-ink-50">
           More in {service.parentLabel}
         </h3>
         <Stagger className="mx-auto flex max-w-7xl flex-wrap justify-center gap-4">
@@ -104,7 +104,7 @@ export default function SubServiceDetail() {
                 whileHover={hoverScale}
                 whileTap={tapScale}
                 transition={springTransition}
-                className="inline-block rounded-full border border-ink-200 px-5 py-2 text-sm font-medium text-ink-700 hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:text-ink-200 dark:hover:border-brand-500 dark:hover:text-brand-400"
+                className="inline-block rounded-full border border-ink-200 px-5 py-2 text-sm font-medium text-ink-700 hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:text-ink-50 dark:hover:border-brand-500 dark:hover:text-brand-400"
               >
                 {s.title}
               </MotionLink>

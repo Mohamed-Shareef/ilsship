@@ -1,6 +1,7 @@
-import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Reveal from './Reveal.jsx'
+import Honeypot from './Honeypot.jsx'
+import { useFormspree } from '../lib/formspree.js'
 import { MotionButton, hoverScale, tapScale, springTransition } from './Motion.jsx'
 
 function WorldDots() {
@@ -23,16 +24,12 @@ function WorldDots() {
 }
 
 export default function QuoteCTA({ heading, subtext, compact = false }) {
-  const [submitted, setSubmitted] = useState(false)
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    setSubmitted(true)
-  }
+  const { status, handleSubmit, sending } = useFormspree()
+  const submitted = status === 'sent'
 
   return (
     <section className="relative overflow-hidden bg-brand-600 py-20 text-white">
-      <div className="pointer-events-none absolute left-0 top-1/2 h-[420px] w-[420px] -translate-y-1/2">
+      <div className="pointer-events-none absolute left-0 top-1/2 h-[26.25rem] w-[26.25rem] -translate-y-1/2">
         <WorldDots />
       </div>
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-2">
@@ -63,19 +60,28 @@ export default function QuoteCTA({ heading, subtext, compact = false }) {
                 onSubmit={handleSubmit}
                 className="space-y-4"
               >
-                <input required placeholder="Name*" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
-                <input required placeholder="Mobile*" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
-                <input type="email" placeholder="Email" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
-                <textarea rows={compact ? 3 : 4} placeholder="Message" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+                <input type="hidden" name="_subject" value="New quote request: ILS Shipping website (service page)" />
+                <input type="hidden" name="form_type" value="Service page quote request" />
+                <Honeypot />
+                <input required disabled={sending} maxLength={200} name="name" placeholder="Name*" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+                <input required disabled={sending} maxLength={200} name="mobile" placeholder="Mobile*" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+                <input disabled={sending} maxLength={320} name="email" type="email" placeholder="Email" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+                <textarea rows={compact ? 3 : 4} disabled={sending} maxLength={3000} name="message" placeholder="Message" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
                 <MotionButton
                   type="submit"
                   whileHover={hoverScale}
                   whileTap={tapScale}
                   transition={springTransition}
-                  className="w-full rounded-md bg-white py-3 text-sm font-semibold text-brand-700"
+                  disabled={sending}
+                  className="w-full rounded-md bg-white py-3 text-sm font-semibold text-brand-700 disabled:opacity-60"
                 >
-                  Send
+                  {sending ? 'Sending...' : 'Send'}
                 </MotionButton>
+                {status === 'error' && (
+                  <p role="alert" className="text-sm font-medium text-red-200">
+                    Sorry, we couldn't send your message. Please try again or email us directly.
+                  </p>
+                )}
               </motion.form>
             )}
           </AnimatePresence>

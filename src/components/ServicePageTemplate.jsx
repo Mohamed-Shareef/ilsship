@@ -21,10 +21,10 @@ function ServiceItemCard({ item, parentSlug }) {
           <path d="M12 2v6m0 0-3-2m3 2 3-2M4 10h16M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9M9 20v-4h6v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </motion.div>
-      <h3 className="font-display font-semibold text-ink-900 dark:text-white">{item.title}</h3>
-      <p className="mt-2 text-sm text-ink-600 dark:text-ink-300">{item.desc}</p>
+      <h3 className="font-display text-lg font-semibold text-ink-900 dark:text-white">{item.title}</h3>
+      <p className="mt-2 text-lg text-ink-600 dark:text-ink-50">{item.desc}</p>
       {parentSlug && item.slug && (
-        <span className="mt-4 inline-block text-sm font-semibold text-brand-600 dark:text-brand-400">Learn more →</span>
+        <span className="mt-4 inline-block text-base font-semibold text-brand-600 dark:text-brand-400">Learn more →</span>
       )}
     </>
   )
@@ -52,7 +52,7 @@ function ServiceItemCard({ item, parentSlug }) {
   )
 }
 
-export default function ServicePageTemplate({ title, subtitle, intro, paragraphs, items, otherServices, heroVideo, parentSlug }) {
+export default function ServicePageTemplate({ title, subtitle, intro, paragraphs, items, otherServices, heroVideo, parentSlug, children }) {
   const heroRef = useRef(null)
   const heroBgY = useParallaxY(heroRef, 40)
   const heroExit = useHeroExit(heroRef)
@@ -75,7 +75,7 @@ export default function ServicePageTemplate({ title, subtitle, intro, paragraphs
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.05 }}
-              className="mt-3 text-sm font-semibold uppercase tracking-widest text-brand-100"
+              className="mt-3 text-sm font-semibold uppercase tracking-wider text-brand-100"
             >
               {subtitle}
             </motion.p>
@@ -118,7 +118,7 @@ export default function ServicePageTemplate({ title, subtitle, intro, paragraphs
       ) : (
         <section className="bg-white px-6 py-20 transition-colors duration-300 dark:bg-ink-950">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-14 md:grid-cols-2">
-            <Reveal direction="right" className="space-y-5 text-ink-600 dark:text-ink-300">
+            <Reveal direction="right" className="space-y-5 font-reading text-xl text-ink-600 dark:text-ink-50">
               {paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -134,6 +134,8 @@ export default function ServicePageTemplate({ title, subtitle, intro, paragraphs
         </section>
       )}
 
+      {children}
+
       <div id="reach-us">
         <QuoteCTA
           heading={`Looking for ${title} Service?`}
@@ -143,7 +145,7 @@ export default function ServicePageTemplate({ title, subtitle, intro, paragraphs
       </div>
 
       <section className="bg-white px-6 py-20 transition-colors duration-300 dark:bg-ink-950">
-        <h3 className="mb-8 text-center text-sm font-semibold uppercase tracking-widest text-ink-400">
+        <h3 className="mb-8 text-center text-sm font-semibold uppercase tracking-wider text-ink-600 dark:text-ink-50">
           Other Services
         </h3>
         <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-4">
@@ -154,7 +156,7 @@ export default function ServicePageTemplate({ title, subtitle, intro, paragraphs
               whileHover={hoverScale}
               whileTap={tapScale}
               transition={springTransition}
-              className="rounded-full border border-ink-200 px-5 py-2 text-sm font-medium text-ink-700 hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:text-ink-200 dark:hover:border-brand-500 dark:hover:text-brand-400"
+              className="rounded-full border border-ink-200 px-5 py-2 text-sm font-medium text-ink-700 hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:text-ink-50 dark:hover:border-brand-500 dark:hover:text-brand-400"
             >
               {s.label}
             </MotionLink>

@@ -6,28 +6,24 @@ import HeroVideo from '../components/HeroVideo.jsx'
 import Counter from '../components/Counter.jsx'
 import { MotionLink, MotionButton, hoverScale, tapScale, springTransition } from '../components/Motion.jsx'
 import { useParallaxY, useHeroExit, useScrollFill } from '../components/useParallax.js'
+import { useFormspree } from '../lib/formspree.js'
+import Honeypot from '../components/Honeypot.jsx'
 import KineticText from '../components/KineticText.jsx'
 import PinnedServices from '../components/PinnedServices.jsx'
-import images from "../assets/ilsship.mp4"
+import images from "../assets/final.mp4"
 import pic from "../assets/image1.jpg"
 import pic1 from "../assets/vessels.jpg"
 import pic2 from "../assets/vessel1.jpg"
+import DryCargoSection from '../components/DryCargoSection.jsx'
 
-// Drop a port loading/unloading clip at public/videos/hero-port.mp4 — it will
+// Drop a port loading/unloading clip at public/videos/hero-port.mp4, it will
 // autoplay as the hero background. Until then this falls back to the gradient below.
 // const HERO_VIDEO_SRC = '/videos/hero-port.mp4'
 const HERO_VIDEO_SRC = images
 
-const heroServices = [
-  { label: 'Ship Agency Services', to: '/services/ship-agency-services' },
-  { label: 'Cargo Logistics', to: '/services/cargo-logistics' },
-  { label: 'Marine Technical Services', to: '/services/marine-technical-services' },
-  { label: 'Marine Support Services', to: '/services/marine-support-services' },
-]
-
 const atAGlance = [
   { to: 2018, suffix: '', label: 'Founded in Salalah, Oman' },
-  { to: 2, suffix: '', label: 'Countries — Oman & UAE' },
+  { to: 2, suffix: '', label: 'Countries: Oman & UAE' },
   { to: 4, suffix: '', label: 'Strategic Ports Served' },
   { to: 13, suffix: '+', label: 'Countries Served Worldwide' },
 ]
@@ -35,7 +31,7 @@ const atAGlance = [
 const pillars = [
   {
     title: 'Our Mission',
-    desc: 'To simplify maritime logistics through operational excellence, industry expertise and customer-focused service — ensuring safety, compliance, efficiency and reliability across every port we serve.',
+    desc: 'To simplify maritime logistics through operational excellence, industry expertise and customer-focused service, ensuring safety, compliance, efficiency and reliability across every port we serve.',
     icon: 'M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 9c-4.4 0-8 1.8-8 4v3h16v-3c0-2.2-3.6-4-8-4Z',
   },
   {
@@ -45,7 +41,7 @@ const pillars = [
   },
   {
     title: 'Our Commitment',
-    desc: 'A single, trusted logistics partner across two of the region’s most strategically important maritime nations — backed by proven expertise and 24/7 customer & vessel support.',
+    desc: 'A single, trusted logistics partner across two of the region’s most strategically important maritime nations, backed by proven expertise and 24/7 customer & vessel support.',
     icon: 'M12 2 3 8l9 14 9-14-9-6Zm0 2.3 6.2 4.1H5.8L12 4.3ZM5.4 10.4h5.6l-3.9 8.7-1.7-8.7Zm7.2 8.7-1.6-8.7h3.2l-1.6 8.7Zm2.4 0-.1-.3 3.9-8.4h1.8l-5.6 8.7Z',
   },
 ]
@@ -74,24 +70,32 @@ const serviceCategories = [
   {
     title: 'Ship Agency Services',
     to: '/services/ship-agency-services',
+    image: '/images/port-cranes.jpg',
+    desc: 'Port calls handled end to end, from husbanding and clearance to crew change, across Oman and the UAE.',
     items: ['Vessel Husbanding', 'Port Agency', 'Customs Documentation', 'Port Clearance', 'Crew Change', 'Immigration Assistance'],
     icon: 'M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6M9 12h.01M15 12h.01M9 8h.01M15 8h.01',
   },
   {
     title: 'Cargo Logistics',
     to: '/services/cargo-logistics',
+    image: '/images/harbor-aerial.jpg',
+    desc: 'Cargo handling, clearance and onward movement, from stevedoring at the berth to warehousing and inland delivery.',
     items: ['Cargo Handling', 'Clearing & Forwarding', 'Customs Clearance', 'Warehousing', 'Inland Transportation', 'Project Cargo'],
     icon: 'M3 7h13l4 4v6h-3m-11 0H3V7Zm0 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm10 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z',
   },
   {
     title: 'Marine Technical Services',
     to: '/services/marine-technical-services',
+    image: '/images/operations-worker.jpg',
+    desc: 'Dry dock coordination, hull and hold cleaning, and vessel repairs delivered by vetted technical teams.',
     items: ['Dry Dock Coordination', 'Underwater Hull Cleaning', 'Tank & Hold Cleaning', 'Freezer Maintenance', 'Vessel Repairs'],
     icon: 'M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a2 2 0 1 0 2.8 2.8l6-6a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-.5-.5-2.1 2.1-2.1Z',
   },
   {
     title: 'Marine Support Services',
     to: '/services/marine-support-services',
+    image: '/images/vessel-at-sea.jpg',
+    desc: 'Bunkers, fresh water, provisions, spares and crew support, delivered to the vessel when it needs them.',
     items: ['Bunkering', 'Fresh Water Supply', 'Provisions Supply', 'Spare Parts Delivery', 'Sludge Disposal', 'Fumigation', 'Medical Assistance', 'Air Ticket & Visa Support'],
     icon: 'M12 2v6m0 0-3-2m3 2 3-2M4 10h16M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9M9 20v-4h6v4',
   },
@@ -100,7 +104,7 @@ const serviceCategories = [
 const whyChooseUs = [
   'Proven maritime expertise', 'Experienced operations team', '24/7 customer support', 'Fast response time',
   'Certified quality standards', 'Competitive pricing', 'Strong port authority relationships',
-  'Single point of contact — Oman & UAE', 'Complete end-to-end logistics solutions',
+  'Single point of contact for Oman & UAE', 'Complete end-to-end logistics solutions',
 ]
 
 const globalNetwork = [
@@ -120,21 +124,16 @@ const partners = ['Partner One', 'Partner Two', 'Partner Three', 'Partner Four',
 
 function LogoPlaceholder({ name }) {
   return (
-    <div className="flex h-12 w-32 items-center justify-center rounded-md border border-ink-100 bg-ink-50 px-3 text-center text-xs font-medium text-ink-400 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-400">
+    <div className="flex h-12 w-32 items-center justify-center rounded-md border border-ink-100 bg-ink-50 px-3 text-center text-xs font-medium text-ink-400 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-50">
       {name}
     </div>
   )
 }
 
 function QuoteForm() {
-  const [submitted, setSubmitted] = useState(false)
+  const { status, handleSubmit, sending } = useFormspree()
 
-  function handleSubmit(e) {
-    e.preventDefault()
-    setSubmitted(true)
-  }
-
-  if (submitted) {
+  if (status === 'sent') {
     return (
       <div className="rounded-xl bg-white/10 p-8 text-center backdrop-blur">
         <p className="text-lg font-semibold text-white">Thank you!</p>
@@ -145,14 +144,20 @@ function QuoteForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <input type="hidden" name="_subject" value="New quote request: ILS Shipping website (Home page)" />
+      <input type="hidden" name="form_type" value="Home page quote request" />
+      <Honeypot />
       <h3 className="mb-2 text-center text-xl font-bold uppercase tracking-wide text-white">Get Quote</h3>
-      <input required placeholder="Name" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
-      <input placeholder="Mobile" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
-      <input required type="email" placeholder="Email" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
-      <input placeholder="Port / Vessel" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+      <input required disabled={sending} maxLength={200} name="name" placeholder="Name" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+      <input disabled={sending} maxLength={200} name="mobile" placeholder="Mobile" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+      <input required disabled={sending} maxLength={320} name="email" type="email" placeholder="Email" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
+      <input disabled={sending} maxLength={200} name="port_vessel" placeholder="Port / Vessel" className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400" />
       <textarea
         rows={4}
-        placeholder="Tell us about the service you need — vessel, port of call, ETA and any specific requirements."
+        maxLength={3000}
+        name="message"
+        disabled={sending}
+        placeholder="Tell us about the service you need: vessel, port of call, ETA and any specific requirements."
         className="w-full rounded-md border border-white/30 bg-white/95 px-4 py-2.5 text-sm text-ink-900 outline-none placeholder:text-ink-400"
       />
       <MotionButton
@@ -160,10 +165,16 @@ function QuoteForm() {
         whileHover={{ scale: 1.02 }}
         whileTap={tapScale}
         transition={springTransition}
-        className="w-full rounded-md bg-brand-800 py-3 text-sm font-semibold text-white"
+        disabled={sending}
+        className="w-full rounded-md bg-brand-800 py-3 text-sm font-semibold text-white disabled:opacity-60"
       >
-        Send
+        {sending ? 'Sending...' : 'Send'}
       </MotionButton>
+      {status === 'error' && (
+        <p role="alert" className="text-sm font-medium text-red-200">
+          Sorry, we couldn't send your message. Please try again or email us directly.
+        </p>
+      )}
     </form>
   )
 }
@@ -180,97 +191,110 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section ref={heroRef} className="relative h-[560px] overflow-hidden bg-ink-900 text-white sm:h-[620px]">
+      <section ref={heroRef} className="relative flex h-svh min-h-[40rem] items-end overflow-hidden bg-ink-900 text-white">
         <motion.div style={{ y: heroBgY }} className="absolute inset-0 scale-[1.15]">
           <HeroVideo src={HERO_VIDEO_SRC} poster="/images/vessel-topdown.jpg" />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-900/30 to-ink-900/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink-950/70 via-ink-900/35 to-ink-950/85" />
+        <div className="absolute inset-0 bg-ink-950/25" />
 
         <motion.div
           style={{ opacity: heroExit.opacity, scale: heroExit.scale, y: heroExit.y }}
-          className="absolute left-6 top-28 max-w-lg sm:left-10"
+          className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 sm:pb-24"
         >
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-xs font-semibold uppercase tracking-[0.25em] text-"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-200"
           >
-            From Oman to the UAE
+            Ship agency and cargo logistics · Oman and UAE
           </motion.p>
-          <KineticText
-            as="h1"
-            text="Complete Logistics."
-            delay={0.25}
-            className="mt-3 block font-display text-3xl font-bold leading-tight sm:text-5xl"
-          />
-          <KineticText
-            as="span"
-            text="Endless Efficiency."
-            delay={0.45}
-            className="block font-display text-3xl font-bold leading-tight sm:text-5xl"
-          />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute bottom-0 left-0 w-full max-w-md border-t-1.5 border-brand-500 bg-transperant p-8 backdrop-blur-md sm:p-10"
-        >
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">Our Services</h2>
-          <ul className="mt-5 space-y-2 text-sm sm:text-base">
-            {heroServices.map((s) => (
-              <li key={s.to}>
-                <MotionLink to={s.to} whileHover={{ x: 6, color: '#357fcb' }} transition={springTransition} className="inline-block hover:underline">
-                  · {s.label}
-                </MotionLink>
-              </li>
-            ))}
-          </ul>
-          <MotionLink
-            to="/services/ship-agency-services"
-            whileHover={hoverScale}
-            whileTap={tapScale}
-            transition={springTransition}
-            className="mt-7 inline-block rounded-full bg-brand-500 px-6 py-2.5 text-sm font-semibold text-white shadow-glow"
+          <div
+            className="mt-5 max-w-6xl font-display text-[44px] sm:text-[64px] lg:text-[80px] xl:text-[96px] font-bold leading-[1.05] tracking-tight"
           >
-            Explore More
-          </MotionLink>
-        </motion.div>
-      </section>
-
-      {/* At a Glance */}
-      <section className="bg-ink-50 transition-colors duration-300 dark:bg-ink-900">
-        <Stagger className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-8 px-6 py-10 md:grid-cols-7">
-          <StaggerItem className="col-span-2">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">At a Glance</p>
-            <h3 className="font-display text-2xl font-semibold text-ink-900 dark:text-white">
-              From Oman to the UAE — Expanding Maritime Excellence
-            </h3>
+            <KineticText as="h1" text="Complete Logistics." delay={0.25} className="block" />
+            <KineticText as="span" text="Endless Efficiency." delay={0.45} className="block" />
+          </div>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 max-w-2xl text-lg text-white/85 sm:text-xl"
+          >
+            Port calls, cargo handling and marine support across Oman and the UAE, with a 24/7 operations desk.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-9 flex flex-wrap gap-4"
+          >
             <MotionLink
-              to="/about"
+              to="/contact"
               whileHover={hoverScale}
               whileTap={tapScale}
               transition={springTransition}
-              className="mt-4 inline-block rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white"
+              className="inline-block rounded-full bg-white px-7 py-3.5 text-base font-semibold text-brand-700"
             >
-              Explore More
+              Request a port service →
             </MotionLink>
-          </StaggerItem>
-          {atAGlance.map((s) => (
-            <StaggerItem key={s.label} className="text-center">
-              <p className="font-display text-3xl font-bold text-brand-600 dark:text-brand-400 md:text-4xl">
-                <Counter to={s.to} suffix={s.suffix} />
-              </p>
-              <p className="mt-1 text-xs text-ink-500 dark:text-ink-400 md:text-sm">{s.label}</p>
-            </StaggerItem>
-          ))}
-          <StaggerItem className="text-center">
-            <p className="font-display text-3xl font-bold text-brand-600 dark:text-brand-400 md:text-4xl">24/7</p>
-            <p className="mt-1 text-xs text-ink-500 dark:text-ink-400 md:text-sm">Customer & Vessel Support</p>
-          </StaggerItem>
-        </Stagger>
+            <MotionLink
+              to="/services/ship-agency-services"
+              whileHover={hoverScale}
+              whileTap={tapScale}
+              transition={springTransition}
+              className="inline-block rounded-full border border-white/70 px-7 py-3.5 text-base font-semibold text-white hover:bg-white/10"
+            >
+              Explore our services →
+            </MotionLink>
+          </motion.div>
+        </motion.div>
+
+        <p className="absolute bottom-6 right-28 z-10 hidden text-xs tracking-[0.2em] text-white/70 sm:block" aria-hidden="true">
+          17.015° N, 54.092° E
+        </p>
+      </section>
+
+      {/* At a Glance */}
+      <section className="relative overflow-hidden bg-ink-50 text-ink-900 transition-colors duration-300 dark:bg-ink-950 dark:text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_300px_at_20%_0%,rgba(11,80,159,0.12),transparent_60%)] dark:bg-[radial-gradient(900px_300px_at_20%_0%,rgba(18,53,107,0.9),transparent_60%)]" />
+        <div className="relative mx-auto max-w-7xl px-6 py-14 sm:py-16">
+          <Reveal>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-200">At a Glance</p>
+            <h3 className="mt-2 max-w-xl font-display text-2xl font-semibold sm:text-3xl">
+              From Oman to the UAE: Expanding Maritime Excellence
+            </h3>
+          </Reveal>
+          <Stagger className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-5 lg:gap-x-0">
+            {[...atAGlance, { label: 'Customer & Vessel Support', text: '24/7' }].map((s, i) => (
+              <StaggerItem key={s.label} className={`lg:px-6 ${i > 0 ? 'lg:border-l lg:border-ink-200 dark:lg:border-white/20' : 'lg:pl-0'}`}>
+                <p className="bg-gradient-to-b from-brand-700 to-brand-500 bg-clip-text dark:from-white dark:to-brand-200 font-display text-5xl font-bold leading-none text-transparent tabular-nums sm:text-6xl">
+                  {s.text ? s.text : <Counter to={s.to} suffix={s.suffix} />}
+                </p>
+                <p className="mt-3 text-lg text-ink-600 dark:text-ink-50">{s.label}</p>
+                <div className="mt-4 h-[3px] overflow-hidden rounded-full bg-ink-200 dark:bg-white/15">
+                  <motion.i
+                    initial={{ width: 0 }}
+                    whileInView={{ width: '100%' }}
+                    viewport={{ once: true, amount: 0.8 }}
+                    transition={{ duration: 1.6, ease: [0.2, 0.7, 0.2, 1] }}
+                    className="block h-full bg-brand-500 dark:bg-brand-400"
+                  />
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+          <MotionLink
+            to="/about"
+            whileHover={hoverScale}
+            whileTap={tapScale}
+            transition={springTransition}
+            className="mt-10 inline-block rounded-full border border-brand-600 px-6 py-2.5 text-base font-semibold text-brand-600 hover:bg-brand-600 hover:text-white dark:border-white/70 dark:text-white dark:hover:bg-white dark:hover:text-brand-700"
+          >
+            Explore More
+          </MotionLink>
+        </div>
       </section>
 
       {/* Mission / Vision / Commitment */}
@@ -285,7 +309,7 @@ export default function Home() {
               whileHover={hoverScale}
               whileTap={tapScale}
               transition={springTransition}
-              className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white"
+              className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-2.5 text-base font-semibold text-white"
             >
               Read More
             </MotionLink>
@@ -303,8 +327,8 @@ export default function Home() {
                     <path d={p.icon} />
                   </svg>
                 </motion.div>
-                <h3 className="font-display font-semibold text-brand-600 dark:text-brand-400">{p.title}</h3>
-                <p className="mt-2 text-sm text-ink-600 dark:text-ink-300">{p.desc}</p>
+                <h3 className="font-display text-xl font-semibold text-brand-600 dark:text-brand-400">{p.title}</h3>
+                <p className="mt-2 text-lg text-ink-600 dark:text-ink-50">{p.desc}</p>
               </StaggerItem>
             ))}
           </Stagger>
@@ -333,18 +357,18 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal direction="left">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">About ILS</p>
-            <p className="text-ink-600 dark:text-ink-200">
-              ILS Shipping Services LLC FZ brings the expertise of ILS — a leading maritime
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">About ILS</p>
+            <p className="text-xl text-ink-600 dark:text-ink-50">
+              ILS Shipping Services LLC FZ brings the expertise of ILS, a leading maritime
               logistics and ship agency group established in 2018 in Salalah, Sultanate of
-              Oman — to the United Arab Emirates. Our expertise spans vessel agency, cargo
+              Oman, to the United Arab Emirates. Our expertise spans vessel agency, cargo
               operations, port logistics, crew support, technical services and supply chain
               management.
             </p>
-            <p className="mt-4 text-ink-600 dark:text-ink-200">
+            <p className="mt-4 text-xl text-ink-600 dark:text-ink-50">
               Building on years of trusted operations in Oman, we've taken our next strategic
               step: expanding into the UAE with a presence at Fujairah, Khorfakan and Ras Al
-              Khaimah — bringing the same 24/7, customer-focused approach to one of the
+              Khaimah, bringing the same 24/7, customer-focused approach to one of the
               world's most dynamic maritime hubs.
             </p>
             <MotionLink
@@ -352,7 +376,7 @@ export default function Home() {
               whileHover={hoverScale}
               whileTap={tapScale}
               transition={springTransition}
-              className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white"
+              className="mt-6 inline-block rounded-full bg-brand-600 px-6 py-2.5 text-base font-semibold text-white"
             >
               Know More
             </MotionLink>
@@ -360,10 +384,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Our Services — pinned scroll-scrubbed reveal */}
+      {/* Our Services, pinned scroll-scrubbed reveal */}
       <PinnedServices
         eyebrow="Our Services"
-        heading="Comprehensive Maritime Solutions"
+        heading="Comprehensive maritime solutions, from berth to bunker."
+        intro="Four ways we work, from the port call to the vessel itself. Each one is handled by the same Oman and UAE team."
         categories={serviceCategories}
       />
 
@@ -371,11 +396,11 @@ export default function Home() {
       <section className="bg-ink-50 py-20 transition-colors duration-300 dark:bg-ink-900">
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">Who We Serve</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Who We Serve</p>
             <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
               Serving Every Maritime Sector
             </h2>
-            <p className="mt-4 text-ink-600 dark:text-ink-200">
+            <p className="mt-4 text-xl text-ink-600 dark:text-ink-50">
               We proudly support a wide range of vessel types and maritime industry stakeholders
               across our Oman and UAE network, with 24/7 operational support.
             </p>
@@ -387,7 +412,7 @@ export default function Home() {
                 <motion.span
                   whileHover={{ scale: 1.08, backgroundColor: 'rgb(9 67 133)', color: '#fff' }}
                   transition={springTransition}
-                  className="inline-block cursor-default rounded-full border border-ink-200 bg-white px-5 py-2.5 text-sm font-medium text-ink-700 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-200"
+                  className="inline-block cursor-default rounded-full border border-ink-200 bg-white px-5 py-2.5 text-sm font-medium text-ink-700 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-50"
                 >
                   {v}
                 </motion.span>
@@ -400,7 +425,7 @@ export default function Home() {
       {/* Operational Scope */}
       <section ref={scopeRef} className="bg-white px-6 py-24 transition-colors duration-300 dark:bg-ink-950">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">Operational Scope</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Operational Scope</p>
           <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
             How We Handle Every Vessel Call
           </h2>
@@ -421,29 +446,25 @@ export default function Home() {
               >
                 {s.step}
               </motion.div>
-              <h3 className="mt-4 font-display text-sm font-semibold text-ink-900 dark:text-white">{s.title}</h3>
+              <h3 className="mt-4 font-display text-base font-semibold text-ink-900 dark:text-white">{s.title}</h3>
             </StaggerItem>
           ))}
         </Stagger>
-          <Reveal className="md:col-span-4">
-            <img
-              src={pic2}
-              alt="Aerial view of cargo ship at harbor"
-              className="mt-4 aspect-[21/9] w-full rounded-xl object-cover shadow-lg"
-            />
-          </Reveal>
+
       </section>
-      
+
+      {/* Dry bulk cargoes */}
+      <DryCargoSection />
 
       {/* Quality & Compliance */}
       <section className="bg-ink-900 py-20 text-white">
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-400">Quality & Compliance</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-400">Quality & Compliance</p>
             <h2 className="font-display text-2xl font-bold sm:text-3xl">
               Operating to Oman & UAE Maritime Regulations
             </h2>
-            <p className="mt-4 text-ink-200">
+            <p className="mt-4 text-xl text-ink-200">
               Our operations are conducted in accordance with Omani and UAE maritime
               regulations, emphasizing safety, environmental responsibility, timely
               documentation and customer satisfaction.
@@ -462,7 +483,7 @@ export default function Home() {
                     <path d={c.icon} />
                   </svg>
                 </motion.div>
-                <p className="text-sm font-semibold">{c.title}</p>
+                <p className="text-base font-semibold">{c.title}</p>
               </StaggerItem>
             ))}
           </Stagger>
@@ -471,14 +492,14 @@ export default function Home() {
 
       {/* Why Choose ILS */}
       <section className="relative overflow-hidden bg-white px-6 py-24 transition-colors duration-300 dark:bg-ink-950">
-        <div className="pointer-events-none absolute -right-40 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-brand-200/40 blur-3xl dark:bg-brand-900/20" />
+        <div className="pointer-events-none absolute -right-40 top-1/2 h-[26.25rem] w-[26.25rem] -translate-y-1/2 rounded-full bg-brand-200/40 blur-3xl dark:bg-brand-900/20" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 md:grid-cols-2">
           <Reveal direction="right">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">Why Clients Choose Us</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Why Clients Choose Us</p>
             <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">Why Choose ILS</h2>
             <Stagger className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {whyChooseUs.map((w) => (
-                <StaggerItem key={w} direction="right" className="flex items-start gap-3 text-sm text-ink-700 dark:text-ink-200">
+                <StaggerItem key={w} direction="right" className="flex items-start gap-3 text-lg text-ink-700 dark:text-ink-50">
                   <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400">✓</span>
                   {w}
                 </StaggerItem>
@@ -487,8 +508,8 @@ export default function Home() {
           </Reveal>
           <Reveal direction="left" className="flex items-center">
             <blockquote className="rounded-2xl border border-white/60 bg-white/70 p-8 shadow-[0_8px_30px_-12px_rgba(15,27,46,0.15)] backdrop-blur-md dark:border-white/10 dark:bg-ink-900/60">
-              <span className="font-display text-5xl leading-none text-brand-600/30 dark:text-brand-400/30">&ldquo;</span>
-              <p className="mt-2 text-lg italic text-ink-700 dark:text-ink-200">
+              <span className="font-serif text-5xl leading-none text-brand-600/30 dark:text-brand-400/30">&ldquo;</span>
+              <p className="mt-2 font-serif text-lg italic text-ink-700 dark:text-ink-50">
                 Whether coordinating a single port call or a full multi-port itinerary, ILS
                 delivers the same standard of care our clients have relied on since 2018.
               </p>
@@ -499,15 +520,15 @@ export default function Home() {
 
       {/* Global Network & Certifications */}
       <section className="relative overflow-hidden bg-ink-50 py-20 transition-colors duration-300 dark:bg-ink-900">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-brand-200/30 blur-3xl dark:bg-brand-900/20" />
+        <div className="pointer-events-none absolute left-1/2 top-0 h-[31.25rem] w-[31.25rem] -translate-x-1/2 rounded-full bg-brand-200/30 blur-3xl dark:bg-brand-900/20" />
         <div className="relative mx-auto max-w-7xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">Global Network</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Global Network</p>
             <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
               Global Reach, Local Expertise
             </h2>
-            <p className="mt-4 text-ink-600 dark:text-ink-300">
-              Supporting clients across the following countries — and continuously expanding
+            <p className="mt-4 text-xl text-ink-600 dark:text-ink-50">
+              Supporting clients across the following countries, and continuously expanding
               worldwide.
             </p>
           </Reveal>
@@ -521,7 +542,7 @@ export default function Home() {
                   className={`inline-block cursor-default rounded-full px-5 py-2.5 text-sm font-medium ${
                     c === 'United Arab Emirates'
                       ? 'bg-brand-600 text-white'
-                      : 'border border-ink-200 bg-white text-ink-700 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-200'
+                      : 'border border-ink-200 bg-white text-ink-700 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-50'
                   }`}
                 >
                   {c}
@@ -531,12 +552,12 @@ export default function Home() {
           </Stagger>
 
           <Reveal className="mx-auto mt-20 max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400">Certifications</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Certifications</p>
             <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
               Trusted. Certified. Compliant.
             </h2>
-            <p className="mt-4 text-ink-600 dark:text-ink-300">
-              ILS operates under internationally recognized quality and compliance standards —
+            <p className="mt-4 text-xl text-ink-600 dark:text-ink-50">
+              ILS operates under internationally recognized quality and compliance standards,
               delivering confidence through internationally accepted operational benchmarks.
             </p>
           </Reveal>
@@ -554,8 +575,8 @@ export default function Home() {
                       <path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6l-9-4Zm0 4.5 3.5 4.7-1.6.9 2 3.4-1.6.9-2-3.4-.3 2-1.6-.2.3-2.1-1.6.2-.3-2 1.6-.2-2-3.4 1.6-.9L12 6.5Z" />
                     </svg>
                   </div>
-                  <p className="text-sm font-semibold text-ink-900 dark:text-white">{c.title}</p>
-                  <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">{c.desc}</p>
+                  <p className="text-base font-semibold text-ink-900 dark:text-white">{c.title}</p>
+                  <p className="mt-1 text-lg text-ink-600 dark:text-ink-50">{c.desc}</p>
                 </motion.div>
               </StaggerItem>
             ))}
@@ -571,14 +592,14 @@ export default function Home() {
         </div>
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 px-6 md:grid-cols-2">
           <Reveal direction="right">
-            <span className="font-display text-6xl leading-none text-white/40">&ldquo;</span>
+            <span className="font-serif text-6xl leading-none text-white/40">&ldquo;</span>
             <h2 className="mt-2 font-display text-3xl font-bold leading-snug">
               Complete Logistics. Endless Efficiency.
             </h2>
-            <p className="mt-4 text-brand-100">
+            <p className="mt-4 text-xl text-brand-100">
               One company, two countries, endless possibilities. ILS Shipping Services LLC FZ
               enhances vessel turnaround, operational efficiency and service excellence across
-              Oman and the UAE — with a 24/7 customer-focused approach on every port call.
+              Oman and the UAE, with a 24/7 customer-focused approach on every port call.
             </p>
           </Reveal>
           <Reveal direction="left">

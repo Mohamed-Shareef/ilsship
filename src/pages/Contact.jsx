@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import PageHero from '../components/PageHero.jsx'
 import Reveal, { Stagger, StaggerItem } from '../components/Reveal.jsx'
 import { MotionButton, hoverScale, tapScale, springTransition } from '../components/Motion.jsx'
+import Honeypot from '../components/Honeypot.jsx'
 import { submitToFormspree } from '../lib/formspree.js'
 import { useParallaxY } from '../components/useParallax.js'
 
@@ -69,7 +70,7 @@ function RoleCard({ mode, selected, onSelect }) {
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-display font-semibold text-ink-900 dark:text-white">{mode.title}</h3>
+        <h3 className="font-display text-lg font-semibold text-ink-900 dark:text-white">{mode.title}</h3>
         <span
           className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
             selected ? 'border-brand-600 bg-brand-600' : 'border-ink-300 dark:border-ink-600'
@@ -82,7 +83,7 @@ function RoleCard({ mode, selected, onSelect }) {
           )}
         </span>
       </div>
-      <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">{mode.desc}</p>
+      <p className="mt-2 text-lg text-ink-600 dark:text-ink-50">{mode.desc}</p>
     </motion.button>
   )
 }
@@ -90,25 +91,26 @@ function RoleCard({ mode, selected, onSelect }) {
 function ClientEnquiryForm({ onSubmit, sending }) {
   return (
     <form onSubmit={onSubmit} className="mt-8 space-y-5">
-      <input type="hidden" name="_subject" value="New client enquiry — ILS Shipping website" />
+      <input type="hidden" name="_subject" value="New client enquiry: ILS Shipping website" />
       <input type="hidden" name="form_type" value="Client Enquiry" />
+      <Honeypot />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">Name</label>
-          <input required disabled={sending} name="name" type="text" className={inputClass} />
+          <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">Name</label>
+          <input required disabled={sending} maxLength={200} name="name" type="text" className={inputClass} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">Email</label>
-          <input required disabled={sending} name="email" type="email" className={inputClass} />
+          <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">Email</label>
+          <input required disabled={sending} maxLength={320} name="email" type="email" className={inputClass} />
         </div>
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">Subject</label>
-        <input disabled={sending} name="subject" type="text" className={inputClass} />
+        <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">Subject</label>
+        <input disabled={sending} maxLength={200} name="subject" type="text" className={inputClass} />
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">Message</label>
-        <textarea required disabled={sending} name="message" rows={5} className={inputClass} />
+        <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">Message</label>
+        <textarea required disabled={sending} maxLength={3000} name="message" rows={5} className={inputClass} />
       </div>
       <SubmitButton sending={sending}>Send Message</SubmitButton>
     </form>
@@ -118,37 +120,38 @@ function ClientEnquiryForm({ onSubmit, sending }) {
 function VesselNominationForm({ onSubmit, sending }) {
   return (
     <form onSubmit={onSubmit} className="mt-8 space-y-5">
-      <input type="hidden" name="_subject" value="New vessel nomination — ILS Shipping website" />
+      <input type="hidden" name="_subject" value="New vessel nomination: ILS Shipping website" />
       <input type="hidden" name="form_type" value="Vessel Nomination" />
+      <Honeypot />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">Vessel Name</label>
-          <input required disabled={sending} name="vessel_name" type="text" className={inputClass} />
+          <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">Vessel Name</label>
+          <input required disabled={sending} maxLength={200} name="vessel_name" type="text" className={inputClass} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">IMO Number</label>
-          <input disabled={sending} name="imo_number" type="text" className={inputClass} />
+          <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">IMO Number</label>
+          <input disabled={sending} maxLength={200} name="imo_number" type="text" className={inputClass} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">Port of Call</label>
-          <input required disabled={sending} name="port_of_call" type="text" className={inputClass} />
+          <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">Port of Call</label>
+          <input required disabled={sending} maxLength={200} name="port_of_call" type="text" className={inputClass} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">ETA</label>
+          <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">ETA</label>
           <input disabled={sending} name="eta" type="date" className={inputClass} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">Owner / Charterer</label>
-          <input disabled={sending} name="owner_charterer" type="text" className={inputClass} />
+          <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">Owner / Charterer</label>
+          <input disabled={sending} maxLength={200} name="owner_charterer" type="text" className={inputClass} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">Contact Email</label>
-          <input required disabled={sending} name="email" type="email" className={inputClass} />
+          <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">Contact Email</label>
+          <input required disabled={sending} maxLength={320} name="email" type="email" className={inputClass} />
         </div>
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-ink-700 dark:text-ink-200">Cargo & Additional Details</label>
-        <textarea disabled={sending} name="cargo_details" rows={4} className={inputClass} />
+        <label className="mb-1.5 block text-base font-medium text-ink-700 dark:text-ink-50">Cargo & Additional Details</label>
+        <textarea disabled={sending} maxLength={3000} name="cargo_details" rows={4} className={inputClass} />
       </div>
       <SubmitButton sending={sending}>Submit Nomination</SubmitButton>
     </form>
@@ -195,7 +198,7 @@ export default function Contact() {
             {status === 'sent' ? (
               <div className="mt-8 rounded-2xl border border-white/60 bg-white/70 p-8 text-center shadow-[0_8px_30px_-12px_rgba(15,27,46,0.15)] backdrop-blur-md dark:border-white/10 dark:bg-ink-900/60">
                 <p className="text-lg font-semibold text-ink-900 dark:text-white">Thank you!</p>
-                <p className="mt-2 text-ink-600 dark:text-ink-300">
+                <p className="mt-2 text-ink-600 dark:text-ink-50">
                   {mode === 'enquiry'
                     ? 'Your message has been received. Our team will be in touch shortly.'
                     : 'Your vessel nomination has been received. Our operations desk will confirm shortly.'}
@@ -230,10 +233,10 @@ export default function Contact() {
             <Stagger className="mt-8 space-y-5">
               {info.map((i) => (
                 <StaggerItem key={i.label} direction="left" className="flex items-start gap-4 border-b border-ink-100 pb-4 dark:border-ink-800">
-                  <span className="w-24 flex-shrink-0 text-sm font-semibold uppercase tracking-wide text-ink-400">
+                  <span className="w-24 flex-shrink-0 text-sm font-semibold uppercase tracking-wide text-ink-600 dark:text-ink-50">
                     {i.label}
                   </span>
-                  <span className="text-sm text-ink-700 dark:text-ink-200">{i.value}</span>
+                  <span className="text-lg text-ink-700 dark:text-ink-50">{i.value}</span>
                 </StaggerItem>
               ))}
             </Stagger>
@@ -245,8 +248,8 @@ export default function Contact() {
                   <Stagger className="space-y-4">
                     {g.offices.map((o) => (
                       <StaggerItem key={o.city} direction="left">
-                        <p className="text-sm font-semibold text-ink-900 dark:text-white">{o.city}</p>
-                        <p className="text-sm text-ink-500 dark:text-ink-400">{o.address}</p>
+                        <p className="text-base font-semibold text-ink-900 dark:text-white">{o.city}</p>
+                        <p className="text-lg text-ink-600 dark:text-ink-50">{o.address}</p>
                       </StaggerItem>
                     ))}
                   </Stagger>
