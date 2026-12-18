@@ -7,8 +7,8 @@ export default function DryCargoSection({ compact = false, className = '' }) {
   return (
     <section className={`overflow-hidden bg-ink-50 py-20 transition-colors duration-300 dark:bg-ink-900 ${className}`}>
       <Reveal className="mx-auto max-w-2xl px-6 text-center">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">What We Carry</p>
-        <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">Dry Bulk Cargoes We Handle</h2>
+        <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">What We Carry</p>
+        <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold text-ink-900 dark:text-white">Dry Bulk Cargoes We Handle</h2>
         <p className="mt-4 text-xl text-ink-600 dark:text-ink-50">
           From iron ore and coal to grains and fertilizers, we coordinate handling for the full range of dry bulk cargoes.
         </p>

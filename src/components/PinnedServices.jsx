@@ -25,8 +25,8 @@ export default function PinnedServices({ eyebrow, heading, intro, categories }) 
     <section className="bg-ink-50 px-6 py-24 transition-colors duration-300 dark:bg-ink-900">
       <div className="mx-auto max-w-7xl">
         <Reveal className="mx-auto max-w-2xl text-center">
-          {eyebrow && <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">{eyebrow}</p>}
-          <h2 className="font-display text-3xl font-bold leading-tight text-ink-900 dark:text-white sm:text-4xl">{heading}</h2>
+          {eyebrow && <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">{eyebrow}</p>}
+          <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold leading-tight text-ink-900 dark:text-white ">{heading}</h2>
           {intro && <p className="mt-4 text-lg text-ink-600 dark:text-ink-50">{intro}</p>}
         </Reveal>
 

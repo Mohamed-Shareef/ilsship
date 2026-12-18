@@ -261,8 +261,8 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_300px_at_20%_0%,rgba(11,80,159,0.12),transparent_60%)] dark:bg-[radial-gradient(900px_300px_at_20%_0%,rgba(18,53,107,0.9),transparent_60%)]" />
         <div className="relative mx-auto max-w-7xl px-6 py-14 sm:py-16">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-200">At a Glance</p>
-            <h3 className="mt-2 max-w-xl font-display text-2xl font-semibold sm:text-3xl">
+            <p className="text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-200">At a Glance</p>
+            <h3 className="mt-2 max-w-xl font-display text-[28px] sm:text-[38px] lg:text-[44px] font-semibold">
               From Oman to the UAE: Expanding Maritime Excellence
             </h3>
           </Reveal>
@@ -301,7 +301,7 @@ export default function Home() {
       <section className="bg-white px-6 py-24 transition-colors duration-300 dark:bg-ink-950">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 md:grid-cols-4">
           <Reveal>
-            <h2 className="font-display text-2xl font-bold leading-snug text-ink-900 dark:text-white sm:text-3xl">
+            <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold leading-snug text-ink-900 dark:text-white">
               Know More About Our Mission, Vision & Values
             </h2>
             <MotionLink
@@ -357,7 +357,7 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal direction="left">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">About ILS</p>
+            <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">About ILS</p>
             <p className="text-xl text-ink-600 dark:text-ink-50">
               ILS Shipping Services LLC FZ brings the expertise of ILS, a leading maritime
               logistics and ship agency group established in 2018 in Salalah, Sultanate of
@@ -396,8 +396,8 @@ export default function Home() {
       <section className="bg-ink-50 py-20 transition-colors duration-300 dark:bg-ink-900">
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Who We Serve</p>
-            <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
+            <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Who We Serve</p>
+            <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold text-ink-900 dark:text-white">
               Serving Every Maritime Sector
             </h2>
             <p className="mt-4 text-xl text-ink-600 dark:text-ink-50">
@@ -425,8 +425,8 @@ export default function Home() {
       {/* Operational Scope */}
       <section ref={scopeRef} className="bg-white px-6 py-24 transition-colors duration-300 dark:bg-ink-950">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Operational Scope</p>
-          <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
+          <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Operational Scope</p>
+          <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold text-ink-900 dark:text-white">
             How We Handle Every Vessel Call
           </h2>
         </Reveal>
@@ -460,8 +460,8 @@ export default function Home() {
       <section className="bg-ink-900 py-20 text-white">
         <div className="mx-auto max-w-7xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-400">Quality & Compliance</p>
-            <h2 className="font-display text-2xl font-bold sm:text-3xl">
+            <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-400">Quality & Compliance</p>
+            <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold">
               Operating to Oman & UAE Maritime Regulations
             </h2>
             <p className="mt-4 text-xl text-ink-200">
@@ -495,8 +495,8 @@ export default function Home() {
         <div className="pointer-events-none absolute -right-40 top-1/2 h-[26.25rem] w-[26.25rem] -translate-y-1/2 rounded-full bg-brand-200/40 blur-3xl dark:bg-brand-900/20" />
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 md:grid-cols-2">
           <Reveal direction="right">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Why Clients Choose Us</p>
-            <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">Why Choose ILS</h2>
+            <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Why Clients Choose Us</p>
+            <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold text-ink-900 dark:text-white">Why Choose ILS</h2>
             <Stagger className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {whyChooseUs.map((w) => (
                 <StaggerItem key={w} direction="right" className="flex items-start gap-3 text-lg text-ink-700 dark:text-ink-50">
@@ -523,8 +523,8 @@ export default function Home() {
         <div className="pointer-events-none absolute left-1/2 top-0 h-[31.25rem] w-[31.25rem] -translate-x-1/2 rounded-full bg-brand-200/30 blur-3xl dark:bg-brand-900/20" />
         <div className="relative mx-auto max-w-7xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Global Network</p>
-            <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
+            <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Global Network</p>
+            <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold text-ink-900 dark:text-white">
               Global Reach, Local Expertise
             </h2>
             <p className="mt-4 text-xl text-ink-600 dark:text-ink-50">
@@ -552,8 +552,8 @@ export default function Home() {
           </Stagger>
 
           <Reveal className="mx-auto mt-20 max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Certifications</p>
-            <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
+            <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Certifications</p>
+            <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold text-ink-900 dark:text-white">
               Trusted. Certified. Compliant.
             </h2>
             <p className="mt-4 text-xl text-ink-600 dark:text-ink-50">
@@ -593,7 +593,7 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-14 px-6 md:grid-cols-2">
           <Reveal direction="right">
             <span className="font-serif text-6xl leading-none text-white/40">&ldquo;</span>
-            <h2 className="mt-2 font-display text-3xl font-bold leading-snug">
+            <h2 className="mt-2 font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold leading-snug">
               Complete Logistics. Endless Efficiency.
             </h2>
             <p className="mt-4 text-xl text-brand-100">

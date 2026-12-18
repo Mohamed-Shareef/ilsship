@@ -34,7 +34,7 @@ export default function QuoteCTA({ heading, subtext, compact = false }) {
       </div>
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-2">
         <Reveal direction="right">
-          <h2 className="font-display text-3xl font-bold leading-snug sm:text-4xl">{heading}</h2>
+          <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold leading-snug ">{heading}</h2>
           <p className="mt-4 max-w-md text-brand-100">{subtext}</p>
         </Reveal>
 

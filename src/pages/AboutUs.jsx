@@ -82,8 +82,8 @@ export default function AboutUs() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-900/80 to-ink-900/40" />
         <Reveal className="relative mx-auto max-w-2xl px-6 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand-400">On the Ground</p>
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+          <p className="mb-3 text-[16px] sm:text-[17px] lg:text-[18px] font-semibold uppercase tracking-wider text-brand-400">On the Ground</p>
+          <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold text-white">
             Hands-on operations, at every port we serve.
           </h2>
           <p className="mt-4 font-reading text-xl text-ink-200">
@@ -95,7 +95,7 @@ export default function AboutUs() {
 
       <section className="bg-white px-6 py-20 text-center transition-colors duration-300 dark:bg-ink-950">
         <Reveal className="mx-auto max-w-2xl">
-          <h2 className="font-display text-2xl font-bold text-ink-900 dark:text-white sm:text-3xl">
+          <h2 className="font-display text-[28px] sm:text-[38px] lg:text-[44px] font-bold text-ink-900 dark:text-white">
             Partner with a team that knows every port we serve.
           </h2>
           <p className="mt-4 font-reading text-xl text-ink-600 dark:text-ink-50">

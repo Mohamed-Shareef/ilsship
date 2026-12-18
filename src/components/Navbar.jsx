@@ -104,7 +104,7 @@ export default function Navbar() {
   const linkColor = overlay
     ? 'text-white hover:text-white'
     : 'text-ink-800 hover:text-brand-600 dark:text-ink-100 dark:hover:text-brand-400'
-  const linkBase = `relative py-2 text-sm font-medium transition-colors ${linkColor}`
+  const linkBase = `relative py-2 text-[17px] font-medium transition-colors ${linkColor}`
 
   return (
     <motion.header
@@ -201,8 +201,8 @@ export default function Navbar() {
                         </svg>
                       </span>
                       <span>
-                        <span className="block text-base font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-400">{l.label}</span>
-                        <span className="mt-0.5 block text-sm leading-snug text-ink-600 dark:text-ink-50">{l.desc}</span>
+                        <span className="block text-[18px] font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-400">{l.label}</span>
+                        <span className="mt-0.5 block text-[15px] leading-snug text-ink-600 dark:text-ink-50">{l.desc}</span>
                       </span>
                     </Link>
                   ))}
@@ -218,7 +218,7 @@ export default function Navbar() {
             whileHover={hoverScale}
             whileTap={tapScale}
             transition={springTransition}
-            className={`inline-block whitespace-nowrap rounded-full px-5 py-2 text-sm font-semibold transition-colors ${overlay ? 'border border-white/80 text-white hover:bg-white hover:text-brand-700' : 'bg-brand-600 text-white'}`}
+            className={`inline-block whitespace-nowrap rounded-full px-5 py-2 text-[16px] font-semibold transition-colors ${overlay ? 'border border-white/80 text-white hover:bg-white hover:text-brand-700' : 'bg-brand-600 text-white'}`}
           >
             Get a Quote
           </MotionLink>
@@ -247,19 +247,19 @@ export default function Navbar() {
             className="overflow-hidden border-t border-ink-100 bg-white lg:hidden dark:border-ink-800 dark:bg-ink-950"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
-              <Link to="/" onClick={() => setMobileOpen(false)} className="py-2 text-ink-900 dark:text-white">
+              <Link to="/" onClick={() => setMobileOpen(false)} className="py-2 text-[18px] text-ink-900 dark:text-white">
                 Home
               </Link>
-              <span className="mt-2 text-xs font-semibold uppercase text-ink-600 dark:text-ink-50">Services</span>
+              <span className="mt-2 text-[15px] font-semibold uppercase text-ink-600 dark:text-ink-50">Services</span>
               {servicesLinks.map((l) => (
-                <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="py-2 pl-2 text-ink-800 dark:text-ink-100">
+                <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="py-2 text-[18px] pl-2 text-ink-800 dark:text-ink-100">
                   {l.label}
                 </Link>
               ))}
-              <Link to="/about" onClick={() => setMobileOpen(false)} className="py-2 text-ink-900 dark:text-white">
+              <Link to="/about" onClick={() => setMobileOpen(false)} className="py-2 text-[18px] text-ink-900 dark:text-white">
                 About Us
               </Link>
-              <Link to="/contact" onClick={() => setMobileOpen(false)} className="py-2 text-ink-900 dark:text-white">
+              <Link to="/contact" onClick={() => setMobileOpen(false)} className="py-2 text-[18px] text-ink-900 dark:text-white">
                 Contact Us
               </Link>
             </div>
