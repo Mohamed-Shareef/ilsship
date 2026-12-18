@@ -55,7 +55,7 @@ export default function Footer() {
         <StaggerItem>
           <h4 className="mb-4 text-lg font-semibold uppercase tracking-wide text-ink-900 dark:text-white">Get in Touch</h4>
           <ul className="space-y-1 text-lg text-ink-600 dark:text-ink-50">
-            <li>info@ilsuae.com</li>
+            <li>info@ilsshipping.ae</li>
             <li>24/7 Operations Desk</li>
             <li className="pt-1"><FooterLink to="/contact" className="text-brand-600">Contact Us →</FooterLink></li>
           </ul>

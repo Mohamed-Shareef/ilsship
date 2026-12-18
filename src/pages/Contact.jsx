@@ -8,7 +8,7 @@ import { submitToFormspree } from '../lib/formspree.js'
 import { useParallaxY } from '../components/useParallax.js'
 
 const info = [
-  { label: 'Email', value: 'info@ilsuae.com · shafeer@ilsuae.com' },
+  { label: 'Email', value: 'info@ilsshipping.ae · shafeer@ilsshipping.ae' },
   { label: 'Phone', value: '+971 54 546 0299' },
   { label: 'Hours', value: '24/7 Operations Desk' },
 ]
@@ -209,7 +209,7 @@ export default function Contact() {
                 {status === 'error' && (
                   <div className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
                     Something went wrong sending your message. Please try again, or email us directly at{' '}
-                    <a href="mailto:info@ilsuae.com" className="font-semibold underline">info@ilsuae.com</a>.
+                    <a href="mailto:info@ilsshipping.ae" className="font-semibold underline">info@ilsshipping.ae</a>.
                   </div>
                 )}
                 {mode === 'enquiry' ? (

@@ -4,6 +4,7 @@ import { MotionConfig, motion } from 'framer-motion'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 import WhatsAppButton from './WhatsAppButton.jsx'
+import Seo from './Seo.jsx'
 import ScrollProgress from './ScrollProgress.jsx'
 import SmoothScroll from './SmoothScroll.jsx'
 import { ScrollTrigger } from '../lib/gsap.js'
@@ -28,6 +29,7 @@ export default function Layout() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="flex min-h-screen flex-col">
+      <Seo />
       <SmoothScroll />
       <ScrollProgress />
       <Navbar />

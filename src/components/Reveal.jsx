@@ -1,6 +1,6 @@
 import { Children, cloneElement, isValidElement } from 'react'
 import { motion } from 'framer-motion'
-import useRevealFallback from './useRevealFallback.js'
+import useReplayInView from './useReplayInView.js'
 
 // Text fades in sliding up; side-by-side blocks and cards come in from the left
 // and right. Everything replays each time it scrolls back into view.
@@ -10,23 +10,14 @@ const fromLeft = { hidden: { opacity: 0, x: -80 }, show: { opacity: 1, x: 0, y: 
 // "left" means moving leftwards (enters from the right), and the reverse for "right".
 const variants = { up, down: up, scale: up, left: fromRight, right: fromLeft }
 
-export default function Reveal({
-  children,
-  direction = 'up',
-  delay = 0,
-  duration = 0.6,
-  className = '',
-  once = false,
-  amount = 0.2,
-}) {
-  const fallback = useRevealFallback()
+export default function Reveal({ children, direction = 'up', delay = 0, duration = 0.6, className = '' }) {
+  const [ref, shown] = useReplayInView()
   return (
     <motion.div
-      {...fallback}
+      ref={ref}
       className={className}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once, amount }}
+      animate={shown ? 'show' : 'hidden'}
       variants={variants[direction]}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
     >
@@ -35,15 +26,14 @@ export default function Reveal({
   )
 }
 
-export function Stagger({ children, className = '', staggerDelay = 0.12, once = false, amount = 0.2 }) {
-  const fallback = useRevealFallback()
+export function Stagger({ children, className = '', staggerDelay = 0.12 }) {
+  const [ref, shown] = useReplayInView()
   return (
     <motion.div
-      {...fallback}
+      ref={ref}
       className={className}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once, amount }}
+      animate={shown ? 'show' : 'hidden'}
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: staggerDelay } },

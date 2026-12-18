@@ -211,7 +211,7 @@ export default function Home() {
             Ship agency and cargo logistics · Oman and UAE
           </motion.p>
           <div
-            className="mt-5 max-w-6xl font-display text-[44px] sm:text-[64px] lg:text-[80px] xl:text-[96px] font-bold leading-[1.05] tracking-tight"
+            className="mt-5 max-w-6xl font-display text-[39px] sm:text-[59px] lg:text-[75px] xl:text-[91px] font-bold leading-[1.05] tracking-tight"
           >
             <KineticText as="h1" text="Complete Logistics." delay={0.25} className="block" />
             <KineticText as="span" text="Endless Efficiency." delay={0.45} className="block" />

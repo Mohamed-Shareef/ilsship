@@ -38,43 +38,43 @@ body {
 
 /* Fixed type scale: one size per breakpoint, no scaling in between. */
 :root {
-    --fs-xs: 14px;
-    --fs-sm: 16px;
-    --fs-base: 18px;
-    --fs-lg: 19px;
-    --fs-xl: 21px;
-    --fs-2xl: 24px;
-    --fs-3xl: 28px;
-    --fs-4xl: 32px;
-    --fs-5xl: 38px;
-    --fs-6xl: 44px;
+    --fs-xs: 12px;
+    --fs-sm: 12px;
+    --fs-base: 13px;
+    --fs-lg: 14px;
+    --fs-xl: 16px;
+    --fs-2xl: 19px;
+    --fs-3xl: 23px;
+    --fs-4xl: 27px;
+    --fs-5xl: 33px;
+    --fs-6xl: 39px;
 }
 @media (min-width: 640px) {
   :root {
-    --fs-xs: 15px;
-    --fs-sm: 17px;
-    --fs-base: 19px;
-    --fs-lg: 20px;
-    --fs-xl: 22px;
-    --fs-2xl: 26px;
-    --fs-3xl: 32px;
-    --fs-4xl: 38px;
-    --fs-5xl: 46px;
-    --fs-6xl: 56px;
+    --fs-xs: 12px;
+    --fs-sm: 12px;
+    --fs-base: 14px;
+    --fs-lg: 15px;
+    --fs-xl: 17px;
+    --fs-2xl: 21px;
+    --fs-3xl: 27px;
+    --fs-4xl: 33px;
+    --fs-5xl: 41px;
+    --fs-6xl: 51px;
   }
 }
 @media (min-width: 1024px) {
   :root {
-    --fs-xs: 16px;
-    --fs-sm: 18px;
-    --fs-base: 20px;
-    --fs-lg: 22px;
-    --fs-xl: 24px;
-    --fs-2xl: 28px;
-    --fs-3xl: 36px;
-    --fs-4xl: 44px;
-    --fs-5xl: 56px;
-    --fs-6xl: 68px;
+    --fs-xs: 12px;
+    --fs-sm: 13px;
+    --fs-base: 15px;
+    --fs-lg: 17px;
+    --fs-xl: 19px;
+    --fs-2xl: 23px;
+    --fs-3xl: 31px;
+    --fs-4xl: 39px;
+    --fs-5xl: 51px;
+    --fs-6xl: 63px;
   }
 }
 
